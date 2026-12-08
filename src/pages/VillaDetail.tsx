@@ -13,7 +13,8 @@ export default function VillaDetail() {
       title={`${villa.name} — Talmira, Mirissa`}
       description={villa.short}
       kicker={villa.tag}
-      heading={villa.name}
+      lines={[villa.name]}
+      hero={villa.image}
     />
   )
 }

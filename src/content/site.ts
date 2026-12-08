@@ -22,6 +22,50 @@ export const brand = {
     "Twenty-two villas hidden in an old coconut grove above Mirissa Bay. Wake to monkeys on the roof, swim before breakfast, and end the day watching the stilt fishermen against a burning sky.",
 };
 
+/** Main navigation and the shared footer */
+export const nav = {
+  links: [
+    { label: "Villas", to: "/villas" },
+    { label: "Experiences", to: "/experiences" },
+    { label: "Dining & Spa", to: "/#dine" },
+    { label: "Our story", to: "/#story" },
+  ],
+  locale: "EN · USD",
+  cta: { label: "Book your stay", to: "/book" },
+  menu: { open: "Open menu", close: "Close menu", label: "Menu" },
+};
+
+export const footer = {
+  newsletter: {
+    kicker: "Newsletter",
+    title: "Letters from the coast, four times a year.",
+    label: "Email address",
+    placeholder: "Your email address",
+    submit: "Subscribe",
+    done: "Subscribed",
+    invalid: "Please enter a valid email address.",
+    thanks: "Thank you. Our first letter from the coast is on its way.",
+  },
+  blurb: "22 villas in a coconut grove above Mirissa Bay, on the south coast of Sri Lanka.",
+  visit: { kicker: "Visit", directions: "Get directions", mapUrl: "https://www.google.com/maps/search/?api=1&query=Mirissa%2C%20Sri%20Lanka" },
+  contact: { kicker: "Contact" },
+  explore: {
+    kicker: "Explore",
+    links: [
+      { label: "Villas", to: "/villas" },
+      { label: "Experiences", to: "/experiences" },
+      { label: "Book your stay", to: "/book" },
+    ],
+  },
+  wordmark: "TALMIRA",
+  legal: "Talmira Resort. All rights reserved.",
+  credits: { label: "Photo credits", to: "/credits" },
+  demo: "A fictional resort, designed and built as a portfolio project.",
+};
+
+/** Circular text on the spinning badge in the story section */
+export const badgeText = `SINCE ${brand.since} · MIRISSA · SRI LANKA · `;
+
 export const SERVICE_CHARGE = 0.1; // 10%
 export const VAT = 0.18; // 18%, applied on room + extras + service charge
 
@@ -35,6 +79,9 @@ export type Villa = {
 
 const img = (name: string, art: string, alt: string): Img => ({ src: `/images/${name}.jpg`, art: `/art/${art}.svg`, alt });
 
+/** Home hero photo (also the Open Graph image) */
+export const heroImage = img("sunset-stilt-fishermen", "stilt", "Stilt fishermen on their poles in the surf off Sri Lanka's south coast");
+
 export const villas: Villa[] = [
   { slug: "ocean-pool-villa", name: "Ocean Pool Villa", tag: "Most loved", count: "6 villas", caption: "Cliff edge, facing west",
     short: "A pavilion on the cliff edge with an infinity pool that seems to pour straight into the bay. Sunset from bed.",
@@ -42,8 +89,8 @@ export const villas: Villa[] = [
     size: "120 m²", guests: 3, bed: "King bed, daybed", pool: "Private infinity pool", view: "Ocean", bathtub: "Outdoor", rate: 480, leftForDates: "2 left for your dates", filters: ["pool", "couples"],
     image: img("villa-ocean-pool", "villa", "Infinity pool and daybeds on the deck of an Ocean Pool Villa, looking out to sea"),
     gallery: [
-      img("villa-ocean-pool", "villa", "Infinity pool and deck at midday"), img("sunset-stilt-fishermen", "stilt", "Sunset over the bay from the villa"),
-      img("spa-frangipani", "spa", "Frangipani on the garden pond"), img("dining-beach-night", "dining", "Private dinner on the beach"), img("treehouse-dusk", "jungle", "The grove at dusk") ] },
+      img("villa-ocean-pool", "villa", "Infinity pool and deck at midday"), img("sunset-stilt-fishermen", "stilt", "Stilt fishermen in the surf of the bay below"),
+      img("spa-frangipani", "spa", "Frangipani on the garden pond"), img("dining-beach-night", "dining", "A candlelit table by the ocean at dusk"), img("treehouse-dusk", "jungle", "The grove at dusk") ] },
   { slug: "jungle-treehouse", name: "Jungle Treehouse", tag: "In the canopy", count: "8 villas", caption: "Raised among the palms",
     short: "Raised on stilts among the palms, with a wraparound veranda, an outdoor bath and fireflies after dark.",
     description: "Raised on stilts among the palms, with a wraparound veranda, an outdoor stone bath and fireflies after dark. Our guests’ favourite for honeymoons.",
@@ -53,12 +100,12 @@ export const villas: Villa[] = [
     short: "A quiet garden room with a lily pond, frangipani trees and a daybed for long afternoons with a book.",
     description: "A quiet garden room with a lily pond, frangipani trees and a daybed for long afternoons with a book. Two minutes from the spa.",
     size: "64 m²", guests: 2, bed: "King or twin beds", pool: "Lily pond garden", view: "Garden", bathtub: "Indoor", rate: 240, leftForDates: "4 left", filters: ["couples"],
-    image: img("garden-pavilion", "spa", "Frangipani flowers on the pavilion lily pond"), gallery: [] },
+    image: img("garden-pavilion", "spa", "A garden pavilion beside its lily pond, among palms"), gallery: [] },
   { slug: "beach-house", name: "Beach House", tag: "For families", count: "2 houses", caption: "Steps from the sand",
     short: "Two bedrooms, a living pavilion and a private garden that opens onto the beach.",
     description: "Two bedrooms, a living pavilion and a private garden that opens onto the beach. Breakfast is cooked in your kitchen by a house chef.",
     size: "240 m²", guests: 6, bed: "2 king bedrooms", pool: "Private pool, beach access", view: "Beach", bathtub: "Two, indoor", rate: 760, leftForDates: "Last one", filters: ["pool", "families"],
-    image: img("beach-house", "stilt", "Sunset on the beach in front of the Beach House"), gallery: [] },
+    image: img("beach-house", "stilt", "The Beach House among palm trees on the sand"), gallery: [] },
 ];
 
 export const amenities = [
@@ -77,13 +124,13 @@ export type Experience = {
   description: string; duration: string; season: string; price: string; image: Img; featured?: boolean;
 };
 export const experiences: Experience[] = [
-  { slug: "blue-whales", name: "Blue whales at dawn", category: "Ocean", description: "Mirissa is one of the best places on earth to see blue whales. Small boat, marine biologist on board.", duration: "5 hours", season: "Nov – Apr", price: "from $90", image: img("whale-mirissa", "whale", "A blue whale tail rising from the sea off Mirissa") },
-  { slug: "stilt-fishing", name: "Stilt fishing at sunset", category: "Culture", description: "Meet the stilt fishermen of Koggala, try the pole yourself and stay for the sunset.", duration: "2 hours", season: "All year", price: "from $45", image: img("sunset-stilt-fishermen", "stilt", "Stilt fishermen on their poles at sunset") },
-  { slug: "sigiriya", name: "Sigiriya at first light", category: "Culture", description: "Climb the 5th-century Lion Rock before the crowds, with a historian as your guide.", duration: "Full day", season: "All year", price: "from $260", image: img("sigiriya-dawn", "sigiriya", "Sigiriya rock rising above the jungle at dawn") },
-  { slug: "udawalawe", name: "Udawalawe safari", category: "Wildlife", description: "Herds of wild elephants on the grasslands, in an open jeep with a naturalist.", duration: "Full day", season: "All year", price: "from $180", image: img("elephants-udawalawe", "elephants", "Wild elephants on the grassland at golden hour") },
-  { slug: "ayurveda", name: "Ayurveda retreat", category: "Wellness", description: "Three to seven days of treatments, yoga and food planned by our resident doctor.", duration: "3–7 days", season: "All year", price: "from $120 / day", image: img("spa-frangipani", "spa", "Frangipani flowers floating on a still spa pool") },
-  { slug: "cooking", name: "Cooking on the beach", category: "Culture", description: "Shop at Weligama market with our chef, then cook curries over a coconut-husk fire.", duration: "4 hours", season: "All year", price: "from $75", image: img("dining-beach-night", "dining", "A table set on the beach at night") },
-  { slug: "fireflies", name: "Firefly night walk", category: "Wildlife", description: "Our gardener leads you through the grove after dark: fireflies, frogs and loris.", duration: "90 minutes", season: "All year", price: "Complimentary", image: img("treehouse-dusk", "jungle", "The grove at night") },
+  { slug: "blue-whales", name: "Blue whales at dawn", category: "Ocean", description: "Mirissa is one of the best places on earth to see blue whales. Small boat, marine biologist on board.", duration: "5 hours", season: "Nov – Apr", price: "from $90", image: img("whale-mirissa", "whale", "A whale tail rising from the deep blue sea") },
+  { slug: "stilt-fishing", name: "Stilt fishing at sunset", category: "Culture", description: "Meet the stilt fishermen of Koggala, try the pole yourself and stay for the sunset.", duration: "2 hours", season: "All year", price: "from $45", image: img("sunset-stilt-fishermen", "stilt", "Stilt fishermen on their poles in the surf") },
+  { slug: "sigiriya", name: "Sigiriya at first light", category: "Culture", description: "Climb the 5th-century Lion Rock before the crowds, with a historian as your guide.", duration: "Full day", season: "All year", price: "from $260", image: img("sigiriya-dawn", "sigiriya", "Sigiriya rock rising above the jungle") },
+  { slug: "udawalawe", name: "Udawalawe safari", category: "Wildlife", description: "Herds of wild elephants on the grasslands, in an open jeep with a naturalist.", duration: "Full day", season: "All year", price: "from $180", image: img("elephants-udawalawe", "elephants", "Wild elephants on the grassland at sunset") },
+  { slug: "ayurveda", name: "Ayurveda retreat", category: "Wellness", description: "Three to seven days of treatments, yoga and food planned by our resident doctor.", duration: "3–7 days", season: "All year", price: "from $120 / day", image: img("spa-frangipani", "spa", "A frangipani flower floating on still green water") },
+  { slug: "cooking", name: "Cooking on the beach", category: "Culture", description: "Shop at Weligama market with our chef, then cook curries over a coconut-husk fire.", duration: "4 hours", season: "All year", price: "from $75", image: img("dining-beach-night", "dining", "A candlelit table by the sea at dusk") },
+  { slug: "fireflies", name: "Firefly night walk", category: "Wildlife", description: "Our gardener leads you through the grove after dark: fireflies, frogs and loris.", duration: "90 minutes", season: "All year", price: "Complimentary", image: img("treehouse-dusk", "jungle", "A wooden house glowing among the trees at night") },
   { slug: "tea-country", name: "Tea country & Nine Arches", category: "Culture", description: "Take the blue train through the hill country to Ella, walk the tea estates with a fourth-generation planter, and watch the 9:30 cross the Nine Arches Bridge.", duration: "2 days", season: "All year", price: "from $340", image: img("nine-arches-ella", "tea", "A blue train crossing the Nine Arches Bridge between tea hills near Ella"), featured: true },
 ];
 
@@ -107,12 +154,12 @@ export const dayAtTalmira = [
 export const dining = {
   kicker: "Dining · Kadé", title: "Dinner on the sand, when the fishermen come home",
   text: "Crab curry, jackfruit, tuna caught that morning in Mirissa harbour, and hoppers made to order. Our chef cooks over coconut husk fire on the beach every Friday.",
-  image: img("dining-beach-night", "dining", "A long table set on the sand under string lights, beside the moonlit sea"),
+  image: img("dining-beach-night", "dining", "A long candlelit table beside the sea at dusk"),
 };
 export const spa = {
   kicker: "Spa · Ayurveda", title: "An Ayurveda spa in the old cinnamon garden",
   text: "Treatments by our resident Ayurveda doctor, with oils pressed in Galle. Start with a consultation, end with a herbal steam and king coconut water.",
-  image: img("spa-frangipani", "spa", "Frangipani flowers floating on a still pool beside river stones"),
+  image: img("spa-frangipani", "spa", "A frangipani flower floating on still green water"),
 };
 
 export const review = {

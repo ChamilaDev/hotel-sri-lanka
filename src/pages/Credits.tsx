@@ -6,7 +6,7 @@ export default function Credits() {
       title="Photo credits — Talmira"
       description="The photographers whose work appears on this site, from Unsplash and Pexels."
       kicker="Thank you"
-      heading="Photo credits"
+      lines={['Photo credits']}
     />
   )
 }

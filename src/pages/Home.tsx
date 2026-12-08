@@ -1,4 +1,4 @@
-import { brand } from '@/content/site'
+import { brand, heroImage } from '@/content/site'
 import { Placeholder } from './Placeholder'
 
 export default function Home() {
@@ -7,7 +7,8 @@ export default function Home() {
       title="Talmira — Boutique villas in Mirissa, Sri Lanka"
       description={brand.story}
       kicker={brand.location}
-      heading={<>Where the ocean <em>slows down</em></>}
+      lines={['Where the ocean', <em key="em">slows down</em>]}
+      hero={heroImage}
     />
   )
 }

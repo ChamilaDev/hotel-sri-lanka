@@ -7,7 +7,7 @@ export default function NotFound() {
       title="Page not found — Talmira"
       description="This page doesn't exist. Head back home or browse our villas."
       kicker="404"
-      heading={<>Lost in <em>the grove</em></>}
+      lines={[<>Lost in <em>the grove</em></>]}
     >
       <div className="mt-10 flex flex-wrap gap-6 font-bold">
         <Link to="/" className="link-line text-saffron-d">Back to home</Link>

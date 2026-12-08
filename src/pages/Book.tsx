@@ -6,7 +6,7 @@ export default function Book() {
       title="Book your stay — Talmira, Mirissa"
       description="Choose your dates, villa and extras. Best rate when you book direct with Talmira."
       kicker="Book direct"
-      heading="Plan your stay"
+      lines={['Plan your stay']}
     />
   )
 }
