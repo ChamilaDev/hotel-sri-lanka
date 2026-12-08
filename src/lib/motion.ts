@@ -101,3 +101,19 @@ export function useStackCard<T extends HTMLElement>() {
   const filter = useFinalWhenReduced(useTransform(scrollYProgress, [0, 1], ["brightness(1)", "brightness(0.55)"]), "brightness(1)");
   return { ref, scale, filter };
 }
+
+/** Timeline line that draws downwards (scaleY 0 → 1, origin top) as the list scrolls past 60% of the viewport */
+export function useTimelineDraw<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
+  const scaleY = useFinalWhenReduced(scrollYProgress, 1);
+  return { ref, scaleY };
+}
+
+/** Timeline dot that fills (0 → 1) as its item reaches 60% of the viewport */
+export function useDotFill<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 64%", "start 58%"] });
+  const fill = useFinalWhenReduced(scrollYProgress, 1);
+  return { ref, fill };
+}

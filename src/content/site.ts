@@ -69,15 +69,33 @@ export const badgeText = `SINCE ${brand.since} · MIRISSA · SRI LANKA · `;
 export const SERVICE_CHARGE = 0.1; // 10%
 export const VAT = 0.18; // 18%, applied on room + extras + service charge
 
+/** Lucide icon names used by content (mapped to components in components/villa/icons.ts) */
+export type IconName =
+  | "Coffee" | "Car" | "Wifi" | "ShowerHead" | "Flower2" | "Waves" | "Leaf" | "MessageCircle"
+  | "BedDouble" | "Bath" | "UtensilsCrossed" | "Sun" | "Sunset" | "Trees" | "Sparkles" | "Sofa" | "ChefHat" | "Umbrella" | "Baby";
+
+/** A gallery photo with its short caption */
+export type Shot = Img & { caption: string };
+
 export type Villa = {
   slug: string; name: string; tag: string; count: string; caption: string;
   description: string; short: string;
   size: string; guests: number; bed: string; pool: string; view: string; bathtub: string;
+  /** Pool, as the compare table shows it */
+  poolShort: string;
   rate: number; leftForDates: string; filters: ("pool" | "couples" | "families")[];
-  image: Img; gallery: Img[];
+  image: Img; gallery: Shot[];
+  /** Villa page: fourth hero pill */
+  outlook: { icon: IconName; label: string };
+  /** Villa page: the text-fill sentence, then the longer description */
+  intro: string; details: string;
+  /** Villa page: nine features */
+  features: { icon: IconName; label: string }[];
+  rating: { score: string; count: number };
 };
 
 const img = (name: string, art: string, alt: string): Img => ({ src: `/images/${name}.jpg`, art: `/art/${art}.svg`, alt });
+const shot = (name: string, art: string, alt: string, caption: string): Shot => ({ ...img(name, art, alt), caption });
 
 /** Home hero photo (also the Open Graph image) */
 export const heroImage = img("sunset-stilt-fishermen", "stilt", "Stilt fishermen on their poles in the surf off Sri Lanka's south coast");
@@ -86,29 +104,90 @@ export const villas: Villa[] = [
   { slug: "ocean-pool-villa", name: "Ocean Pool Villa", tag: "Most loved", count: "6 villas", caption: "Cliff edge, facing west",
     short: "A pavilion on the cliff edge with an infinity pool that seems to pour straight into the bay. Sunset from bed.",
     description: "A pavilion on the cliff edge with an infinity pool that seems to pour straight into the bay. Sunset from bed, and a deck made for long breakfasts.",
-    size: "120 m²", guests: 3, bed: "King bed, daybed", pool: "Private infinity pool", view: "Ocean", bathtub: "Outdoor", rate: 480, leftForDates: "2 left for your dates", filters: ["pool", "couples"],
+    size: "120 m²", guests: 3, bed: "King bed, daybed", pool: "Private infinity pool", poolShort: "Infinity pool", view: "Ocean", bathtub: "Outdoor", rate: 480, leftForDates: "2 left for your dates", filters: ["pool", "couples"],
     image: img("villa-ocean-pool", "villa", "Infinity pool and daybeds on the deck of an Ocean Pool Villa, looking out to sea"),
     gallery: [
-      img("villa-ocean-pool", "villa", "Infinity pool and deck at midday"), img("sunset-stilt-fishermen", "stilt", "Stilt fishermen in the surf of the bay below"),
-      img("spa-frangipani", "spa", "Frangipani on the garden pond"), img("dining-beach-night", "dining", "A candlelit table by the ocean at dusk"), img("treehouse-dusk", "jungle", "The grove at dusk") ] },
+      shot("villa-ocean-pool", "villa", "Infinity pool and deck at midday", "The deck"),
+      shot("sunset-stilt-fishermen", "stilt", "Stilt fishermen in the surf of the bay below", "Sunset"),
+      shot("spa-frangipani", "spa", "Frangipani on the garden pond", "Garden bath"),
+      shot("dining-beach-night", "dining", "A candlelit table by the ocean at dusk", "Private dinner"),
+      shot("treehouse-dusk", "jungle", "The grove at dusk", "The grove"),
+    ],
+    outlook: { icon: "Sun", label: "West-facing, sunset views" },
+    intro: "Six pavilions sit on the cliff edge, each turned a little to the west so the sun sets straight into your pool.",
+    details: "Inside: a king bed under a high timber roof, polished cement floors that stay cool all day, and a bathroom that opens onto a walled garden with a stone tub. Outside: a 12-metre infinity pool, two daybeds, a dining pavilion and a hammock strung between coconut palms.",
+    features: [
+      { icon: "BedDouble", label: "King bed + daybed" }, { icon: "Bath", label: "Outdoor stone bath" }, { icon: "Waves", label: "12 m infinity pool" },
+      { icon: "Coffee", label: "Breakfast on the deck" }, { icon: "Wifi", label: "Fibre Wi-Fi" }, { icon: "Car", label: "Airport transfer" },
+      { icon: "UtensilsCrossed", label: "Private dining pavilion" }, { icon: "Flower2", label: "Daily yoga" }, { icon: "ShowerHead", label: "Garden shower" },
+    ],
+    rating: { score: "4.96", count: 218 } },
   { slug: "jungle-treehouse", name: "Jungle Treehouse", tag: "In the canopy", count: "8 villas", caption: "Raised among the palms",
     short: "Raised on stilts among the palms, with a wraparound veranda, an outdoor bath and fireflies after dark.",
     description: "Raised on stilts among the palms, with a wraparound veranda, an outdoor stone bath and fireflies after dark. Our guests’ favourite for honeymoons.",
-    size: "85 m²", guests: 2, bed: "King bed", pool: "Plunge pool", view: "Jungle canopy", bathtub: "Outdoor stone bath", rate: 320, leftForDates: "3 left", filters: ["pool", "couples"],
-    image: img("treehouse-dusk", "jungle", "Jungle Treehouse lit up at dusk"), gallery: [] },
+    size: "85 m²", guests: 2, bed: "King bed", pool: "Plunge pool", poolShort: "Plunge pool", view: "Jungle canopy", bathtub: "Outdoor stone bath", rate: 320, leftForDates: "3 left", filters: ["pool", "couples"],
+    image: img("treehouse-dusk", "jungle", "Jungle Treehouse lit up at dusk"),
+    gallery: [
+      shot("treehouse-dusk", "jungle", "The treehouse lit up among the trees at dusk", "The treehouse"),
+      shot("mirissa-bay", "stilt", "Mirissa Bay and its palm-lined beach from above", "The bay"),
+      shot("spa-frangipani", "spa", "A frangipani flower floating on still green water", "Stone bath"),
+      shot("dining-beach-night", "dining", "A candlelit table by the ocean at dusk", "Dinner on the sand"),
+      shot("sunset-stilt-fishermen", "stilt", "Stilt fishermen in the surf at sunset", "Sunset"),
+    ],
+    outlook: { icon: "Trees", label: "Canopy views, fireflies at night" },
+    intro: "Eight treehouses stand on stilts in the oldest part of the grove, high enough to look the monkeys in the eye.",
+    details: "Inside: a king bed under a palm-thatch roof, rattan blinds that roll up to the canopy, and a writing desk made from a fallen jak tree. Outside: a wraparound veranda with a hammock, a plunge pool set into the rock below and a stone bath open to the sky.",
+    features: [
+      { icon: "BedDouble", label: "King bed" }, { icon: "Bath", label: "Outdoor stone bath" }, { icon: "Waves", label: "Plunge pool" },
+      { icon: "Coffee", label: "Breakfast on the veranda" }, { icon: "Wifi", label: "Fibre Wi-Fi" }, { icon: "Car", label: "Airport transfer" },
+      { icon: "Trees", label: "Wraparound veranda" }, { icon: "Flower2", label: "Daily yoga" }, { icon: "Sparkles", label: "Firefly night walks" },
+    ],
+    rating: { score: "4.98", count: 342 } },
   { slug: "garden-pavilion", name: "Garden Pavilion", tag: "Garden living", count: "6 villas", caption: "Lily pond garden",
     short: "A quiet garden room with a lily pond, frangipani trees and a daybed for long afternoons with a book.",
     description: "A quiet garden room with a lily pond, frangipani trees and a daybed for long afternoons with a book. Two minutes from the spa.",
-    size: "64 m²", guests: 2, bed: "King or twin beds", pool: "Lily pond garden", view: "Garden", bathtub: "Indoor", rate: 240, leftForDates: "4 left", filters: ["couples"],
-    image: img("garden-pavilion", "spa", "A garden pavilion beside its lily pond, among palms"), gallery: [] },
+    size: "64 m²", guests: 2, bed: "King or twin beds", pool: "Lily pond garden", poolShort: "—", view: "Garden", bathtub: "Indoor", rate: 240, leftForDates: "4 left", filters: ["couples"],
+    image: img("garden-pavilion", "spa", "A garden pavilion beside its lily pond, among palms"),
+    gallery: [
+      shot("garden-pavilion", "spa", "The pavilion beside its lily pond, among palms", "The pavilion"),
+      shot("spa-frangipani", "spa", "A frangipani flower floating on still green water", "Lily pond"),
+      shot("treehouse-dusk", "jungle", "The grove lit up at dusk", "The grove"),
+      shot("dining-beach-night", "dining", "A candlelit table by the ocean at dusk", "Dinner on the sand"),
+      shot("mirissa-bay", "stilt", "Mirissa Bay and its palm-lined beach from above", "The bay"),
+    ],
+    outlook: { icon: "Flower2", label: "Two minutes from the spa" },
+    intro: "Six pavilions open onto walled gardens of frangipani and lily ponds, the quietest corner of Talmira.",
+    details: "Inside: a king bed or two twins, louvred doors that fold right back, and a deep terrazzo bathtub. Outside: a daybed under the frangipani, your own lily pond and a path that leads straight to the spa and the cinnamon garden.",
+    features: [
+      { icon: "BedDouble", label: "King or twin beds" }, { icon: "Bath", label: "Terrazzo bathtub" }, { icon: "Leaf", label: "Private lily pond" },
+      { icon: "Coffee", label: "Breakfast in the garden" }, { icon: "Wifi", label: "Fibre Wi-Fi" }, { icon: "Car", label: "Airport transfer" },
+      { icon: "Sofa", label: "Garden daybed" }, { icon: "Flower2", label: "Daily yoga" }, { icon: "ShowerHead", label: "Outdoor rain shower" },
+    ],
+    rating: { score: "4.93", count: 176 } },
   { slug: "beach-house", name: "Beach House", tag: "For families", count: "2 houses", caption: "Steps from the sand",
     short: "Two bedrooms, a living pavilion and a private garden that opens onto the beach.",
     description: "Two bedrooms, a living pavilion and a private garden that opens onto the beach. Breakfast is cooked in your kitchen by a house chef.",
-    size: "240 m²", guests: 6, bed: "2 king bedrooms", pool: "Private pool, beach access", view: "Beach", bathtub: "Two, indoor", rate: 760, leftForDates: "Last one", filters: ["pool", "families"],
-    image: img("beach-house", "stilt", "The Beach House among palm trees on the sand"), gallery: [] },
+    size: "240 m²", guests: 6, bed: "2 king bedrooms", pool: "Private pool, beach access", poolShort: "Private pool", view: "Beach", bathtub: "Two, indoor", rate: 760, leftForDates: "Last one", filters: ["pool", "families"],
+    image: img("beach-house", "stilt", "The Beach House among palm trees on the sand"),
+    gallery: [
+      shot("beach-house", "stilt", "The Beach House among palm trees on the sand", "The house"),
+      shot("mirissa-bay", "stilt", "Mirissa Bay and its palm-lined beach from above", "The bay"),
+      shot("sunset-stilt-fishermen", "stilt", "Stilt fishermen in the surf at sunset", "Sunset"),
+      shot("dining-beach-night", "dining", "A candlelit table by the ocean at dusk", "Dinner on the sand"),
+      shot("spa-frangipani", "spa", "A frangipani flower floating on still green water", "The garden"),
+    ],
+    outlook: { icon: "Umbrella", label: "Garden gate to the beach" },
+    intro: "Two houses stand at the foot of the grove, where the lawn runs out and the sand begins.",
+    details: "Inside: two king bedrooms with their own bathrooms, a living pavilion with a long teak table, and a kitchen where your house chef cooks breakfast to order. Outside: a private pool, a shaded lawn for the children and a garden gate that opens straight onto Mirissa beach.",
+    features: [
+      { icon: "BedDouble", label: "Two king bedrooms" }, { icon: "Bath", label: "Two bathrooms" }, { icon: "Waves", label: "Private pool" },
+      { icon: "ChefHat", label: "House chef for breakfast" }, { icon: "Wifi", label: "Fibre Wi-Fi" }, { icon: "Car", label: "Airport transfer" },
+      { icon: "Umbrella", label: "Direct beach access" }, { icon: "Sofa", label: "Living pavilion" }, { icon: "Baby", label: "Cots on request" },
+    ],
+    rating: { score: "4.97", count: 89 } },
 ];
 
-export const amenities = [
+export const amenities: { icon: IconName; title: string; text: string }[] = [
   { icon: "Coffee", title: "Breakfast your way", text: "Sri Lankan or Western, served on your veranda" },
   { icon: "Car", title: "Airport transfer", text: "Private car from Colombo, with king coconut on arrival" },
   { icon: "Wifi", title: "Fast Wi-Fi", text: "Fibre throughout, even by the pool" },
@@ -117,7 +196,7 @@ export const amenities = [
   { icon: "Waves", title: "Surfboards & snorkels", text: "Borrow anything, any time" },
   { icon: "Leaf", title: "No single-use plastic", text: "Glass bottles, filtered spring water" },
   { icon: "MessageCircle", title: "WhatsApp concierge", text: "From 7am to 11pm, every day" },
-] as const;
+];
 
 export type Experience = {
   slug: string; name: string; category: "Ocean" | "Wildlife" | "Culture" | "Wellness";
@@ -225,6 +304,81 @@ export const home = {
     ],
   },
   review: { label: "Guest reviews", stars: "Rated 5 out of 5" },
+};
+
+/** Villas page */
+export const villasPage = {
+  seo: {
+    title: "Villas & suites — Talmira, Mirissa",
+    description: "Ocean pool villas, jungle treehouses, garden pavilions and a beach house in a coconut grove above Mirissa Bay. Compare sizes, pools and prices.",
+  },
+  kicker: "Villas & suites · 22 in total",
+  title: ["Choose your corner", "of the grove"],
+  filterLabel: "Filter villas",
+  filters: [
+    { id: "all", label: "All villas" },
+    { id: "pool", label: "Private pool" },
+    { id: "couples", label: "For couples" },
+    { id: "families", label: "For families" },
+  ] as const,
+  showing: (n: number) => `Showing ${n} ${n === 1 ? "villa type" : "villa types"}`,
+  priceLabel: "From, per night, breakfast included",
+  details: "Details",
+  book: "Book",
+  detailsOf: (name: string) => `Details of the ${name}`,
+  bookOf: (name: string) => `Book the ${name}`,
+  amenities: { kicker: "In every villa", title: "The small things, done well", lead: "Included with every stay, whichever villa you choose." },
+  compare: {
+    title: "Compare villas",
+    caption: "Size, guests, pool, view, bathtub and price of each villa",
+    scrollHint: "Swipe sideways to see every villa",
+    rows: { size: "Size", guests: "Guests", pool: "Pool", view: "View", bathtub: "Bathtub", from: "From" },
+  },
+  concierge: {
+    title: "Not sure which villa suits you?",
+    text: "Message our concierge. A real person replies within the hour, 7am to 11pm.",
+    cta: "Chat on WhatsApp",
+    // Demo site: opens WhatsApp with the message ready and lets the visitor choose who to send it to.
+    href: `https://wa.me/?text=${encodeURIComponent("Hello Talmira, which villa would suit us?")}`,
+  },
+};
+
+/** Villa detail page */
+export const villaPage = {
+  seo: { title: (v: Villa) => `${v.name} — Talmira, Mirissa`, description: (v: Villa) => v.short },
+  breadcrumb: { label: "Breadcrumb", home: "Home", villas: "Villas" },
+  kicker: "The villa",
+  featuresLabel: "In the villa",
+  booking: {
+    label: "Book this villa",
+    perNight: "/ night",
+    rating: (score: string, count: number) => `Rated ${score} out of 5 from ${count} reviews`,
+    checkIn: "Check-in",
+    checkOut: "Check-out",
+    calendarTitle: "Choose your dates",
+    guests: "Guests",
+    guestsNote: (max: number) => `Up to ${max} guests`,
+    reserve: "Reserve this villa",
+    note: (freeUntil: string) => `You won’t be charged yet · Free cancellation until ${freeUntil}`,
+    taken: "This villa is taken on some of these nights. Try other dates.",
+    breakdownLabel: "Price for your stay",
+    nights: (rate: string, n: number) => `${rate} × ${n} ${n === 1 ? "night" : "nights"}`,
+    service: "Service charge (10%)",
+    vat: "VAT (18%)",
+    total: "Total",
+  },
+  gallery: {
+    title: "Gallery",
+    viewAll: "View all photos",
+    open: (alt: string) => `Open photo: ${alt}`,
+    viewer: "Photo viewer",
+    close: "Close",
+    prev: "Previous photo",
+    next: "Next photo",
+    position: (i: number, n: number) => `${i} / ${n}`,
+  },
+  day: { kicker: "A day here", title: ["From sunrise to", "stilt fishermen"], lead: "How most of our guests spend their first day. Change any of it with one WhatsApp message." },
+  others: { title: "Other villas", all: "All villas", from: "from" },
 };
 
 /** Booking */

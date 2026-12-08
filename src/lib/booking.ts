@@ -1,7 +1,7 @@
 // Booking state lives in the URL (?villa=&from=&to=&adults=&children=&addons=) so refresh never loses it.
 // Prices and totals always come from quote() in content/site.ts.
 import { addDays, differenceInCalendarDays, eachDayOfInterval, format, isValid, parseISO } from "date-fns";
-import { addons, takenNights, villas, type Villa } from "@/content/site";
+import { addons, bookedDaysJan2027, takenNights, villas, type Villa } from "@/content/site";
 
 export type Stay = {
   /** Villa slug, or null for "any villa" */
@@ -109,4 +109,28 @@ export function rangeLabel(from: Date, to: Date): string {
 export function guestsLabel(adults: number, children: number): string {
   const a = `${adults} ${adults === 1 ? "adult" : "adults"}`;
   return children ? `${a}, ${children} ${children === 1 ? "child" : "children"}` : a;
+}
+
+/** True when none of the stay's nights falls on a day the calendar shows as booked (January 2027 demo data). */
+function isCalendarFree(from: Date, to: Date): boolean {
+  return !stayNights(from, to).some((night) => {
+    const d = parseISO(night);
+    return d.getFullYear() === 2027 && d.getMonth() === 0 && bookedDaysJan2027.includes(d.getDate());
+  });
+}
+
+/**
+ * The default stay for one villa: the default dates, moved forward to the first window of the same
+ * length when the villa (or the calendar) is taken on any of those nights.
+ */
+export function defaultStayFor(slug: string): Stay {
+  const villa = villas.find((v) => v.slug === slug);
+  const nights = nightsOf(DEFAULT_STAY);
+  const adults = Math.min(DEFAULT_STAY.adults, villa?.guests ?? DEFAULT_STAY.adults);
+  for (let shift = 0; shift < 60; shift++) {
+    const from = addDays(DEFAULT_STAY.from, shift);
+    const to = addDays(from, nights);
+    if (isVillaFree(slug, from, to) && isCalendarFree(from, to)) return { ...DEFAULT_STAY, villa: slug, from, to, adults };
+  }
+  return { ...DEFAULT_STAY, villa: slug, adults };
 }

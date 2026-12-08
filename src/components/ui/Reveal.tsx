@@ -69,18 +69,20 @@ export function Reveal({ as = "div", y = 70, delay = 0, className, children }: R
 type GroupProps = {
   as?: Tag;
   className?: string;
+  "aria-label"?: string;
   /** Seconds between siblings (default 0.08) */
   gap?: number;
   children: ReactNode;
 };
 
 /** Reveals its <Reveal> children one after another (80ms apart) when the group enters the viewport. */
-export function RevealGroup({ as = "div", className, gap = stagger, children }: GroupProps) {
+export function RevealGroup({ as = "div", className, gap = stagger, "aria-label": ariaLabel, children }: GroupProps) {
   const Comp = tags[as];
   return (
     <InGroup.Provider value>
       <Comp
         className={className}
+        aria-label={ariaLabel}
         initial="hidden"
         whileInView="show"
         viewport={viewport}
