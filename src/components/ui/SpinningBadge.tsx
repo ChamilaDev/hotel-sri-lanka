@@ -37,7 +37,7 @@ export function SpinningBadge({ text, size = 150, className, children }: Props) 
   });
 
   return (
-    <div aria-hidden className={cn("relative shrink-0", className)} style={{ width: size, height: size }}>
+    <div aria-hidden className={cn("relative shrink-0 overflow-hidden rounded-full", className)} style={{ width: size, height: size }}>
       <motion.svg viewBox="0 0 200 200" width={size} height={size} style={{ rotate }} className="block">
         <defs>
           <path id={pathId} d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />

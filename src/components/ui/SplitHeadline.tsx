@@ -7,6 +7,7 @@ type Props = {
   /** One entry per line. Use <em> for the italic half, e.g. ["Where the ocean", <em>slows down</em>]. */
   lines: ReactNode[];
   as?: "h1" | "h2" | "h3" | "p";
+  id?: string;
   className?: string;
   /** Extra delay in seconds before the first line rises */
   delay?: number;
@@ -18,13 +19,13 @@ type Props = {
  * Headline whose lines sit in overflow-hidden masks and rise from 110%, 1.3s, 120ms apart.
  * After a route change the rise waits for the page-transition panel to slide away.
  */
-export function SplitHeadline({ lines, as: Tag = "h1", className, delay = 0, trigger = "load" }: Props) {
+export function SplitHeadline({ lines, as: Tag = "h1", id, className, delay = 0, trigger = "load" }: Props) {
   const pageDelay = usePageRevealDelay();
   const total = delay + pageDelay;
   const play = trigger === "load" ? { animate: "show" } : { whileInView: "show", viewport: { once: true, margin: "0px 0px -10% 0px" } };
 
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       <motion.span className="block" initial="hidden" {...play}>
         {lines.map((line, i) => (
           // The mask pads a little so descenders and italic overhangs are not clipped.

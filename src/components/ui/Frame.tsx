@@ -9,8 +9,10 @@ type Props = {
   image: Img;
   /** White tiny-caps caption, bottom left */
   caption?: string;
-  /** Size and shape, e.g. "aspect-[4/5]" or "h-[520px]". Radius defaults to 22px. */
+  /** Size, e.g. "aspect-[4/5]" or "h-[520px]" */
   className?: string;
+  /** Corner radius class (default "rounded-frame", 22px). Use "rounded-none" inside cards. */
+  rounded?: string;
   sizes?: string;
   priority?: boolean;
   /** Image drifts −8% → 8% on Y while in view (default on) */
@@ -22,14 +24,14 @@ type Props = {
 };
 
 /** Rounded photo frame: overflow hidden, image drift on scroll, slow hover zoom, optional caption. */
-export function Frame({ image, caption, className, sizes, priority, drift = true, zoom = true, children }: Props) {
+export function Frame({ image, caption, className, rounded = "rounded-frame", sizes, priority, drift = true, zoom = true, children }: Props) {
   const { ref, y } = useImageDrift<HTMLElement>();
   // Under reduced motion the image sits still at its natural framing.
   const reduce = useReducedMotion();
   const moving = drift && !reduce;
 
   return (
-    <figure ref={ref} className={cn("group relative isolate overflow-hidden rounded-frame bg-sand-2", className)}>
+    <figure ref={ref} className={cn("group relative isolate overflow-hidden bg-sand-2", rounded, className)}>
       <motion.div className="absolute inset-0" style={moving ? { y, scale: 1.16 } : undefined}>
         <div className={cn("h-full w-full", zoom && "transition-transform duration-[1.6s] ease-soft group-hover:scale-[1.06]")}>
           <ResponsiveImage image={image} sizes={sizes} priority={priority} />

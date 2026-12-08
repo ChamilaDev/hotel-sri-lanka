@@ -170,6 +170,63 @@ export const review = {
 
 export const places = ["Mirissa", "Weligama", "Galle Fort", "Ella", "Sigiriya", "Udawalawe"];
 
+/** Home page copy */
+export const home = {
+  seo: {
+    title: "Talmira — Boutique villas in Mirissa, Sri Lanka",
+    description:
+      "Twenty-two private villas in an old coconut grove above Mirissa Bay on Sri Lanka's south coast. Infinity pools, treehouses, Ayurveda and blue whales at dawn.",
+  },
+  hero: {
+    lines: ["Where the ocean", "slows down"],
+    intro: "Twenty-two villas in a coconut grove above Mirissa Bay. Barefoot luxury, the Sri Lankan way.",
+    scrollCue: "Scroll",
+  },
+  bookingBar: {
+    label: "Check availability",
+    checkIn: "Check-in",
+    checkOut: "Check-out",
+    guests: "Guests",
+    villa: "Villa",
+    anyVilla: "Any villa",
+    submit: "Check availability",
+    updated: "Updated",
+    done: "Done",
+    chooseVilla: "Choose your villa",
+    noneAvailable: "Nothing free for those dates. Try moving them by a day or two.",
+    available: (count: number, dates: string) => `${count} ${count === 1 ? "villa" : "villas"} available for ${dates}.`,
+    villaFree: (villa: string, dates: string) => `${villa} is free for ${dates}.`,
+    fromRate: (rate: string) => `From ${rate} a night`,
+    villaNote: (rate: string, guests: number) => `${rate} a night · up to ${guests} guests`,
+    calendarTitle: "Choose your dates",
+    guestsTitle: "Who is coming",
+    villaTitle: "Choose a villa",
+  },
+  story: { kicker: "Our story" },
+  signature: { kicker: "Signature villa", slug: "ocean-pool-villa", cta: "Step inside" },
+  villas: {
+    kicker: "Villas & suites",
+    title: "Three ways to stay",
+    lead: "Every villa has its own garden or pool, an outdoor rain shower and a hammock with your name on it.",
+    slugs: ["ocean-pool-villa", "jungle-treehouse", "garden-pavilion"],
+    from: "From, per night",
+    cta: "View villa",
+  },
+  experiences: {
+    kicker: "Beyond the villa",
+    title: ["The whole island,", "one day at a time"],
+    cta: "All experiences",
+    items: [
+      { slug: "blue-whales", meta: "Half day · From Mirissa harbour" },
+      { slug: "tea-country", meta: "Overnight · Ella by train" },
+      { slug: "sigiriya", meta: "Full day · Climb the Lion Rock" },
+      { slug: "udawalawe", meta: "Full day · Wild elephants" },
+      { slug: "stilt-fishing", meta: "2 hours · Koggala beach" },
+    ],
+  },
+  review: { label: "Guest reviews", stars: "Rated 5 out of 5" },
+};
+
 /** Booking */
 export const addons = [
   { id: "whale", name: "Blue whales at dawn", note: "per person", perPerson: 90 },
@@ -177,6 +234,13 @@ export const addons = [
   { id: "tea", name: "Tea country overnight", note: "per person", perPerson: 340 },
 ] as const;
 export const bookedDaysJan2027 = [2, 3, 23, 24, 25];
+/**
+ * Demo availability: nights (YYYY-MM-DD) already taken, per villa. The Beach House is taken mid-January,
+ * so the default stay (15–18 January 2027) shows "3 villas available" as in PAGES.md.
+ */
+export const takenNights: Record<string, string[]> = {
+  "beach-house": ["2027-01-16", "2027-01-17"],
+};
 export const weekendRate = (base: number) => base + 40; // Ocean Pool Villa: $480 weekdays, $520 Fri/Sat nights shown on the calendar
 export const bookingRef = "TLM-27-04816";
 

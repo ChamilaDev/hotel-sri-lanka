@@ -15,9 +15,15 @@ const focusables = (root: HTMLElement) =>
 /**
  * Trap keyboard focus inside `ref` while `active`: focuses the first control on open,
  * cycles Tab / Shift+Tab, calls `onEscape` on Esc, and returns focus to the opener on close.
- * Used by the mobile menu, lightbox and booking popovers.
+ * Used by the mobile menu, lightbox and booking popovers. `initialFocus` (a CSS selector) picks the
+ * element to focus first, e.g. the selected day in a calendar.
  */
-export function useFocusTrap<T extends HTMLElement>(ref: RefObject<T | null>, active: boolean, onEscape?: () => void) {
+export function useFocusTrap<T extends HTMLElement>(
+  ref: RefObject<T | null>,
+  active: boolean,
+  onEscape?: () => void,
+  initialFocus?: string,
+) {
   const onEscapeRef = useRef(onEscape);
   useEffect(() => {
     onEscapeRef.current = onEscape;
@@ -29,8 +35,8 @@ export function useFocusTrap<T extends HTMLElement>(ref: RefObject<T | null>, ac
     if (!root) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    const first = focusables(root)[0];
-    (first ?? root).focus({ preventScroll: true });
+    const preferred = initialFocus ? root.querySelector<HTMLElement>(initialFocus) : null;
+    (preferred ?? focusables(root)[0] ?? root).focus({ preventScroll: true });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -61,5 +67,5 @@ export function useFocusTrap<T extends HTMLElement>(ref: RefObject<T | null>, ac
       document.removeEventListener("keydown", onKeyDown, true);
       opener?.focus({ preventScroll: true });
     };
-  }, [active, ref]);
+  }, [active, ref, initialFocus]);
 }

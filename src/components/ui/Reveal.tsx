@@ -2,7 +2,7 @@ import { motion, type Variants } from "motion/react";
 import { createContext, useContext, type ReactNode } from "react";
 import { ease, stagger } from "@/lib/motion";
 
-type Tag = "div" | "li" | "ul" | "ol" | "p" | "span" | "section" | "article" | "figure";
+type Tag = "div" | "li" | "ul" | "ol" | "dl" | "p" | "span" | "section" | "article" | "figure";
 
 // One motion component per tag; they share props, so a single type keeps JSX simple.
 const tags = {
@@ -10,6 +10,7 @@ const tags = {
   li: motion.li,
   ul: motion.ul,
   ol: motion.ol,
+  dl: motion.dl,
   p: motion.p,
   span: motion.span,
   section: motion.section,

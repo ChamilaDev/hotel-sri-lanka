@@ -42,6 +42,21 @@ export function useHeroParallax(depth: number): MotionValue<number> {
   return useFinalWhenReduced(useTransform(scrollY, [0, 900], [0, depth]), 0);
 }
 
+/** Hero copy lift-out: fades to 0, moves up 80px and scales to 0.96 over the first 700px of scroll */
+export function useHeroLiftOut() {
+  const { scrollY } = useScroll();
+  const opacity = useFinalWhenReduced(useTransform(scrollY, [0, 700], [1, 0]), 1);
+  const y = useFinalWhenReduced(useTransform(scrollY, [0, 700], [0, -80]), 0);
+  const scale = useFinalWhenReduced(useTransform(scrollY, [0, 700], [1, 0.96]), 1);
+  return { opacity, y, scale };
+}
+
+/** Opacity for the hero scroll cue: hides over the first 100px of scroll */
+export function useScrollCueOpacity(): MotionValue<number> {
+  const { scrollY } = useScroll();
+  return useTransform(scrollY, [0, 100], [1, 0]);
+}
+
 /** Image that opens from a rounded inset card to full bleed while scaling from 1.35 to 1 */
 export function useClipGrow<T extends HTMLElement>() {
   const ref = useRef<T>(null);

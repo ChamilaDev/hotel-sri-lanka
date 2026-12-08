@@ -13,12 +13,17 @@ const tones: Record<Tone, string> = {
 
 type Props = {
   tone?: Tone;
-  as?: "p" | "span" | "div";
+  as?: "p" | "span" | "div" | "h2" | "h3";
   className?: string;
+  id?: string;
   children: ReactNode;
 };
 
 /** Small uppercase label above headings: 12.5px / 700 / 0.22em tracking. */
-export function Kicker({ tone = "saffron", as: Tag = "p", className, children }: Props) {
-  return <Tag className={cn("kicker", tones[tone], className)}>{children}</Tag>;
+export function Kicker({ tone = "saffron", as: Tag = "p", className, id, children }: Props) {
+  return (
+    <Tag id={id} className={cn("kicker", tones[tone], className)}>
+      {children}
+    </Tag>
+  );
 }
