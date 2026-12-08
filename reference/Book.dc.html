@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book your stay</title>
+<link rel="stylesheet" href="./ht.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ht" id="top" style="min-height: 1850px; position: relative">
+<dc-import name="Nav" active="book" variant="solid" hint-size="100%,88px"></dc-import>
+<section style="padding: 70px 0 110px; background: var(--sand)">
+<div class="wrap">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<div class="row sp wr" style="gap: 24px; align-items: flex-end">
+<div class="col" style="gap: 10px"><p class="kicker fade a1" style="color: var(--saffron-d)">Book direct · Best rate guaranteed</p><h1 class="d1"><span class="mask"><span class="rise a1">Plan your stay</span></span></h1></div>
+<ol class="row wr up a3" aria-label="Booking steps" style="list-style: none; margin: 0; padding: 0; gap: 8px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><li><button type="button" onClick="{{s.go}}" class="row" style="gap: 10px; height: 46px; padding: 0 18px 0 8px; border-radius: 999px; border: 1px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer" aria-current="{{s.cur}}"><span style="width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: {{s.dotBg}}; color: {{s.dotFg}}; font-size: 13px">{{s.n}}</span>{{s.label}}</button></li></sc-for>
+</ol>
+</div>
+<div class="g-m1" style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; margin-top: 44px; align-items: start">
+<div class="box" style="padding: 40px; background: var(--paper); min-height: 620px">
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<div class="col" style="gap: 28px; animation: ht-up .7s var(--ease) both">
+<div class="row sp"><h2 class="d3">Choose your dates</h2><span class="sm t2">{{rangeText}}</span></div>
+<div class="col" style="gap: 14px">
+<div class="row sp"><button type="button" class="chip" aria-label="Previous month" style="width: 42px; padding: 0; justify-content: center"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><b class="serif" style="font-size: 26px">January 2027</b><button type="button" class="chip" aria-label="Next month" style="width: 42px; padding: 0; justify-content: center"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center">
+<sc-for list="{{dow}}" as="d" hint-placeholder-count="7"><span class="flabel" style="padding: 6px 0">{{d}}</span></sc-for>
+<sc-for list="{{cal}}" as="c" hint-placeholder-count="35"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.sel}}" style="height: 58px; border-radius: 14px; border: 0; font: inherit; cursor: {{c.cursor}}; background: {{c.bg}}; color: {{c.fg}}; text-decoration: {{c.deco}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; transition: background .25s"><b style="font-size: 16px">{{c.d}}</b><span style="font-size: 11px; opacity: .75">{{c.p}}</span></button></sc-for>
+</div>
+<p class="xs t3">Prices shown are for the Ocean Pool Villa. Crossed-out dates are fully booked.</p>
+</div>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="2"><div class="row sp" style="padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px"><div class="col"><b>{{p.label}}</b><span class="xs t3">{{p.note}}</span></div><div class="row" style="gap: 12px"><button type="button" class="chip" aria-label="Fewer {{p.label}}" onClick="{{p.less}}" style="width: 40px; padding: 0; justify-content: center"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><b style="width: 18px; text-align: center">{{p.n}}</b><button type="button" class="chip" aria-label="More {{p.label}}" onClick="{{p.more}}" style="width: 40px; padding: 0; justify-content: center"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></div></sc-for>
+</div>
+<button type="button" class="btn btn-d" onClick="{{toStep2}}" style="align-self: flex-end">Choose your villa<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="gap: 18px; animation: ht-up .7s var(--ease) both">
+<h2 class="d3">Choose your villa</h2>
+<sc-for list="{{villas}}" as="v" hint-placeholder-count="4">
+<button type="button" onClick="{{v.pick}}" role="radio" aria-checked="{{v.sel}}" class="hov" style="display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 12px; border-radius: 20px; border: 1.5px solid {{v.bd}}; background: {{v.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .3s, background .3s">
+<div class="frame" style="height: 116px; border-radius: 14px"><img src="{{v.img}}" alt="" style="position: absolute; inset: 0"></div>
+<div class="col" style="gap: 4px"><b class="d3" style="font-size: 26px">{{v.name}}</b><span class="sm t2">{{v.meta}}</span><span class="xs" style="color: var(--saffron-d); font-weight: 700">{{v.left}}</span></div>
+<div class="col" style="align-items: flex-end; gap: 2px; padding-right: 10px"><span class="serif" style="font-size: 30px">{{v.price}}</span><span class="xs t3">per night</span></div>
+</button>
+</sc-for>
+<div class="row sp" style="margin-top: 10px"><button type="button" class="btn btn-o sm" onClick="{{toStep1}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back</button><button type="button" class="btn btn-d" onClick="{{toStep3}}">Your details<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+</div>
+</sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<form class="col" style="gap: 26px; animation: ht-up .7s var(--ease) both" onSubmit="{{confirm}}">
+<h2 class="d3">Your details</h2>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px">
+<label class="field"><span class="flabel">Full name</span><input class="inp" type="text" autocomplete="name" placeholder="Amaya Perera" required></label>
+<label class="field"><span class="flabel">Email</span><input class="inp" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label class="field"><span class="flabel">Phone or WhatsApp</span><input class="inp" type="tel" autocomplete="tel" placeholder="+94 77 123 4567"></label>
+<label class="field"><span class="flabel">Arrival time</span><select class="inp"><option>Not sure yet</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+</div>
+<fieldset class="col" style="gap: 10px; border: 0; padding: 0; margin: 0"><legend class="flabel" style="margin-bottom: 10px">Add to your stay</legend>
+<sc-for list="{{addons}}" as="a" hint-placeholder-count="3"><button type="button" role="checkbox" aria-checked="{{a.sel}}" onClick="{{a.toggle}}" class="row" style="gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid {{a.bd}}; background: {{a.bg}}; font: inherit; color: inherit; text-align: left; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid {{a.box}}; background: {{a.boxBg}}; color: #fff; display: grid; place-items: center; flex: none"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span><span class="grow"><b>{{a.name}}</b> <span class="t2 sm">{{a.note}}</span></span><b>{{a.price}}</b></button></sc-for>
+</fieldset>
+<label class="field"><span class="flabel">Anything we should know?</span><textarea class="inp" rows="3" placeholder="Celebrations, dietary needs, a cot for the baby…" style="height: 90px; padding-top: 12px; resize: none"></textarea></label>
+<div class="row sp wr" style="gap: 14px"><button type="button" class="btn btn-o sm" onClick="{{toStep2}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back</button><button type="submit" class="btn btn-s" style="height: 58px">Confirm booking · {{total}}</button></div>
+</form>
+</sc-if>
+</div>
+<aside class="box" style="position: sticky; top: 24px; overflow: hidden; background: var(--paper)">
+<div class="frame" style="height: 210px; border-radius: 0"><img src="{{sumImg}}" alt="" style="position: absolute; inset: 0; transition: opacity .4s"><span class="cap">{{sumName}}</span></div>
+<div class="col sm" style="gap: 12px; padding: 26px">
+<div class="row sp"><span class="t2">Dates</span><b>{{rangeShort}}</b></div>
+<div class="row sp"><span class="t2">Guests</span><b>{{guestText}}</b></div>
+<div class="row sp" style="padding-top: 12px; border-top: 1px solid var(--line)"><span class="t2">{{rateLine}}</span><span>{{roomTotal}}</span></div>
+<sc-if value="{{hasAddons}}" hint-placeholder-val="{{ false }}"><div class="row sp"><span class="t2">Experiences</span><span>{{addonTotal}}</span></div></sc-if>
+<div class="row sp"><span class="t2">Service charge (10%)</span><span>{{svc}}</span></div>
+<div class="row sp"><span class="t2">VAT (18%)</span><span>{{vat}}</span></div>
+<div class="row sp" style="padding-top: 14px; border-top: 1px solid var(--line); align-items: baseline"><b>Total</b><span class="serif" style="font-size: 32px">{{total}}</span></div>
+<p class="row xs t2" style="gap: 8px; margin-top: 4px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Free cancellation until 14 days before arrival</p>
+<p class="row xs t2" style="gap: 8px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"></path></svg>Booking direct: a sunset cocktail and late check-out</p>
+</div>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="align-items: center; text-align: center; gap: 22px; padding: 70px 0 40px; max-width: 760px; margin: 0 auto">
+<span style="width: 96px; height: 96px; border-radius: 50%; background: var(--jungle); color: #fff; display: grid; place-items: center; animation: ht-up .8s var(--ease) both"><svg class="i s40" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
+<p class="kicker" style="color: var(--saffron-d)">Booking TLM-27-04816 confirmed</p>
+<h1 class="d1"><span class="mask"><span class="rise a1">See you in Mirissa</span></span></h1>
+<p class="lead">We’ve sent the details to your email. Your concierge, Nimali, will message you on WhatsApp a week before you arrive to plan transfers and your first dinner.</p>
+<div class="row wr" style="gap: 12px; justify-content: center"><a class="btn btn-d" href="Experiences.dc.html">Plan experiences<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn btn-o" href="Main.dc.html">Back to home</a></div>
+</div>
+</sc-if>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1850}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const step = st.step || 1;
+    const a = st.a ?? 2, k = st.k ?? 0;
+    const from = st.from ?? 15, to = st.to ?? 18;
+    const vid = st.v ?? 0;
+    const add = st.add || {};
+    const V = [
+      { name: 'Ocean Pool Villa', rate: 480, img: './art/villa.svg', meta: '120 m² · Infinity pool · Up to 3 guests', left: '2 left for your dates' },
+      { name: 'Jungle Treehouse', rate: 320, img: './art/jungle.svg', meta: '85 m² · Plunge pool · Up to 2 guests', left: '3 left' },
+      { name: 'Garden Pavilion', rate: 240, img: './art/spa.svg', meta: '64 m² · Lily pond garden · Up to 2 guests', left: '4 left' },
+      { name: 'Beach House', rate: 760, img: './art/stilt.svg', meta: '240 m² · 2 bedrooms · Up to 6 guests', left: 'Last one' }
+    ];
+    const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const nights = Math.max(1, to - from);
+    const v = V[vid];
+    const guests = a + k;
+    const AD = [{ id: 'whale', name: 'Blue whales at dawn', note: 'per person', pp: 90 }, { id: 'dinner', name: 'Sunset dinner on the sand', note: 'for two', flat: 140 }, { id: 'tea', name: 'Tea country overnight', note: 'per person', pp: 340 }];
+    const addonTotal = AD.reduce((s, x) => s + (add[x.id] ? (x.flat || x.pp * a) : 0), 0);
+    const room = v.rate * nights;
+    const svc = (room + addonTotal) * 0.1;
+    const vat = (room + addonTotal + svc) * 0.18;
+    const total = room + addonTotal + svc + vat;
+    const booked = [2, 3, 23, 24, 25];
+    const dow = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const cal = [];
+    for (let i = 0; i < 4; i++) cal.push({ d: '', p: '', bg: 'transparent', fg: 'inherit', cursor: 'default', deco: 'none', aria: 'Empty', sel: 'false', pick: () => {} });
+    for (let d = 1; d <= 31; d++) {
+      const isB = booked.includes(d);
+      const inR = d > from && d < to, isEnd = d === from || d === to;
+      const wk = ((d + 3) % 7) >= 5;
+      cal.push({ d: String(d), p: isB ? '—' : '$' + (wk ? 520 : 480), sel: isEnd || inR ? 'true' : 'false', aria: (isB ? 'Booked, ' : '') + d + ' January',
+        bg: isEnd ? 'var(--jungle)' : inR ? '#dfe6d8' : 'transparent', fg: isEnd ? '#fff' : isB ? 'var(--ink-3)' : 'var(--ink)', deco: isB ? 'line-through' : 'none', cursor: isB ? 'not-allowed' : 'pointer',
+        pick: () => { if (isB) return; if (st.picking) { if (d > from && !booked.some((b) => b > from && b < d)) this.setState({ to: d, picking: false }); else this.setState({ from: d, to: d + 1, picking: true }); } else this.setState({ from: d, to: d + 1, picking: true }); } });
+    }
+    const labels = ['Dates & guests', 'Villa', 'Your details'];
+    const steps = labels.map((label, i) => { const n = i + 1; const cur = n === step; const doneS = n < step; return { n: doneS ? '✓' : String(n), label, cur: cur ? 'step' : 'false', go: () => { if (n <= step) this.setState({ step: n }); },
+      bg: cur ? 'var(--jungle)' : 'transparent', fg: cur ? '#fff' : 'var(--ink-2)', bd: cur ? 'var(--jungle)' : 'var(--line-2)', dotBg: cur ? 'var(--gold)' : doneS ? 'var(--jungle-3)' : 'var(--sand-2)', dotFg: cur || doneS ? '#fff' : 'var(--ink-2)' }; });
+    return {
+      step, s1: step === 1, s2: step === 2, s3: step === 3, done: !!st.done, notDone: !st.done, steps, dow, cal,
+      rangeText: st.picking ? 'Now choose your check-out date' : nights + (nights === 1 ? ' night' : ' nights') + ', ' + from + '–' + to + ' January',
+      rangeShort: from + '–' + to + ' Jan 2027 · ' + nights + ' nights',
+      people: [
+        { label: 'Adults', note: 'Age 13+', n: a, less: () => this.setState({ a: Math.max(1, a - 1) }), more: () => this.setState({ a: Math.min(6, a + 1) }) },
+        { label: 'Children', note: 'Age 2–12', n: k, less: () => this.setState({ k: Math.max(0, k - 1) }), more: () => this.setState({ k: Math.min(4, k + 1) }) }
+      ],
+      guestText: a + (a === 1 ? ' adult' : ' adults') + (k ? ', ' + k + (k === 1 ? ' child' : ' children') : ''),
+      villas: V.map((x, i) => ({ ...x, price: '$' + x.rate, sel: i === vid ? 'true' : 'false', bd: i === vid ? 'var(--jungle)' : 'var(--line)', bg: i === vid ? '#eef1ea' : 'transparent', pick: () => this.setState({ v: i }) })),
+      addons: AD.map((x) => ({ name: x.name, note: x.note, price: '$' + (x.flat || x.pp), sel: add[x.id] ? 'true' : 'false', bd: add[x.id] ? 'var(--jungle)' : 'var(--line)', bg: add[x.id] ? '#eef1ea' : 'transparent', box: add[x.id] ? 'var(--jungle)' : 'var(--line-2)', boxBg: add[x.id] ? 'var(--jungle)' : 'transparent', toggle: () => this.setState({ add: { ...add, [x.id]: !add[x.id] } }) })),
+      sumImg: v.img, sumName: v.name, rateLine: '$' + v.rate + ' × ' + nights + ' nights', roomTotal: money(room), hasAddons: addonTotal > 0, addonTotal: money(addonTotal),
+      svc: money(svc), vat: money(vat), total: money(total),
+      toStep1: () => this.setState({ step: 1 }), toStep2: () => this.setState({ step: 2 }), toStep3: () => this.setState({ step: 3 }),
+      confirm: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ done: true }); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

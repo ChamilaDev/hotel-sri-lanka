@@ -1,0 +1,108 @@
+/* Talmira — boutique resort, Sri Lanka. Sand, jungle green, saffron. Cormorant Garamond + Manrope.
+   Load animations everywhere; scroll-driven effects only where supported (animation-timeline), with the
+   final state as the base style so nothing is ever hidden. All motion off under prefers-reduced-motion. */
+.ht{--paper:#fbf7f0;--sand:#f4ede1;--sand-2:#eadfcd;--line:#e1d6c3;--line-2:#cbbda4;--ink:#1a1f1c;--ink-2:#4b514b;--ink-3:#6a6f66;
+--jungle:#0f2a22;--jungle-2:#183a30;--jungle-3:#24503f;--moss:#9fb59f;--saffron:#c8642c;--saffron-d:#a14c1c;--gold:#d8a24a;--sea:#1f6d73;
+--ease:cubic-bezier(.16,1,.3,1);
+background:var(--paper);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ht *{box-sizing:border-box}.ht h1,.ht h2,.ht h3,.ht h4,.ht p,.ht figure,.ht blockquote{margin:0}.ht a{color:inherit;text-decoration:none}.ht img{display:block;max-width:100%}
+.ht .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.ht .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.ht .mega{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(64px,9.6vw,148px);line-height:.92;letter-spacing:-.025em}
+.ht .d1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(48px,6vw,92px);line-height:1;letter-spacing:-.02em}
+.ht .d2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(38px,4.2vw,64px);line-height:1.04;letter-spacing:-.015em}
+.ht .d3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:34px;line-height:1.12}
+.ht em,.ht .it{font-style:italic}
+.ht .kicker{font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.ht .lead{font-size:19px;line-height:1.7;color:var(--ink-2)}
+.ht .sm{font-size:14px;line-height:1.55}.ht .xs{font-size:12.5px}
+.ht .t2{color:var(--ink-2)}.ht .t3{color:var(--ink-3)}
+.ht .row{display:flex;align-items:center}.ht .col{display:flex;flex-direction:column}.ht .grow{flex:1}.ht .sp{justify-content:space-between}.ht .wr{flex-wrap:wrap}
+.ht .dark{background:var(--jungle);color:#f1ece2}.ht .dark .t2,.ht .dark .t3{color:#b9c4b6}.ht .dark .lead{color:#cdd5c9}
+/* nav */
+.ht .nav{height:88px;display:flex;align-items:center;gap:32px}
+.ht .logo{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ht .nl{position:relative;font-size:14px;font-weight:600;letter-spacing:.06em;padding:6px 0}
+.ht .nl::after,.ht .ul::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.ht .nl:hover::after,.ht .nl.on::after,.ht .ul:hover::after{transform:scaleX(1);transform-origin:left}
+.ht .ul{position:relative;display:inline-block}
+/* buttons */
+.ht .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:inherit;font-size:14.5px;font-weight:700;letter-spacing:.04em;border:1px solid transparent;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),border-color .5s,transform .3s var(--ease)}
+.ht .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease)}
+.ht .btn:hover::before{transform:none}.ht .btn:active{transform:scale(.98)}
+.ht .btn-s{background:var(--saffron);color:#fff}.ht .btn-s::before{background:var(--jungle)}
+.ht .btn-d{background:var(--jungle);color:#fff}.ht .btn-d::before{background:var(--saffron-d)}
+.ht .btn-o{border-color:currentColor;background:transparent}.ht .btn-o::before{background:currentColor}.ht .btn-o:hover{color:var(--jungle)}
+.ht .btn-w{background:#fff;color:var(--jungle)}.ht .btn-w::before{background:var(--sand-2)}
+.ht .btn.sm{height:42px;padding:0 18px;font-size:13.5px}
+.ht .btn .i{transition:transform .5s var(--ease)}.ht .btn:hover .ar{transform:translateX(4px)}
+.ht .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ht .i.s14{width:14px;height:14px}.ht .i.s16{width:16px;height:16px}.ht .i.s20{width:20px;height:20px}.ht .i.s24{width:24px;height:24px}.ht .i.s28{width:28px;height:28px}.ht .i.s32{width:32px;height:32px}
+.ht .chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:all .35s var(--ease)}
+.ht .chip:hover{border-color:var(--ink);color:var(--ink)}.ht .chip.on{background:var(--jungle);border-color:var(--jungle);color:#fff}
+/* image frames */
+.ht .frame{position:relative;overflow:hidden;border-radius:20px;background:var(--sand-2)}
+.ht .frame>img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.ht .hov:hover .frame>img,.ht .frame.hov:hover>img{transform:scale(1.06)}
+.ht .cap{position:absolute;left:20px;bottom:18px;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+/* forms */
+.ht .field{display:flex;flex-direction:column;gap:6px}
+.ht .flabel{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.ht .inp{height:52px;border:0;border-bottom:1px solid var(--line-2);background:transparent;font:inherit;font-size:17px;color:var(--ink);padding:0;outline:none;transition:border-color .3s;width:100%}
+.ht .inp:focus{border-color:var(--saffron)}
+.ht .box{border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.ht :focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+/* marquee */
+.ht .mq{display:flex;gap:56px;width:max-content;animation:ht-mq 38s linear infinite;align-items:center}
+.ht .mq.rev{animation-direction:reverse}
+/* load motion */
+.ht .mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .1em;margin:0 -.04em -.1em}
+.ht .rise{display:inline-block;transform:translateY(110%);animation:ht-rise 1.3s var(--ease) forwards}
+.ht .fade{opacity:0;animation:ht-fade 1.4s var(--ease) forwards}
+.ht .up{opacity:0;transform:translateY(30px);animation:ht-up 1.2s var(--ease) forwards}
+.ht .zoomout{animation:ht-zoomout 2.6s var(--ease) both}
+.ht .lb{position:fixed;inset:0;z-index:100;background:rgba(10,20,17,.92);display:flex;align-items:center;justify-content:center;padding:40px;animation:ht-fade .4s var(--ease) both}
+.ht .a1{animation-delay:.1s}.ht .a2{animation-delay:.22s}.ht .a3{animation-delay:.34s}.ht .a4{animation-delay:.5s}.ht .a5{animation-delay:.7s}.ht .a6{animation-delay:.9s}.ht .a7{animation-delay:1.1s}.ht .a8{animation-delay:1.3s}
+.ht .bob{animation:ht-bob 2.4s ease-in-out infinite}
+.ht .spin{animation:ht-spin 24s linear infinite}
+@keyframes ht-rise{to{transform:none}}@keyframes ht-fade{to{opacity:1}}@keyframes ht-up{to{opacity:1;transform:none}}
+@keyframes ht-zoomout{from{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes ht-mq{to{transform:translateX(-50%)}}
+@keyframes ht-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes ht-spin{to{transform:rotate(360deg)}}
+/* scroll-driven (only where supported; base = final state) */
+@supports (animation-timeline: view()) {
+  .ht .px{animation:ht-px linear both;animation-timeline:scroll(root);animation-range:0 900px}
+  .ht .px-0{--d:40px}.ht .px-1{--d:90px}.ht .px-2{--d:150px}.ht .px-3{--d:230px}.ht .px-4{--d:340px}
+  @keyframes ht-px{to{transform:translateY(var(--d))}}
+  .ht .hero-out{animation:ht-heroout linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  @keyframes ht-heroout{to{opacity:0;transform:translateY(-80px) scale(.96)}}
+  .ht .rv{animation:ht-rv linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes ht-rv{from{opacity:0;transform:translateY(70px)}}
+  .ht .rv-x{animation:ht-rvx linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  @keyframes ht-rvx{from{opacity:0;transform:translateX(-60px)}}
+  .ht .clipgrow{animation:ht-clip linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  @keyframes ht-clip{from{clip-path:inset(14% 12% 14% 12% round 40px)}to{clip-path:inset(0 0 0 0 round 0)}}
+  .ht .imgpar{animation:ht-imgpar linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @keyframes ht-imgpar{from{transform:translateY(-8%) scale(1.16)}to{transform:translateY(8%) scale(1.16)}}
+  .ht .scalein{animation:ht-scalein linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  @keyframes ht-scalein{from{transform:scale(1.35)}}
+  .ht .hslide{animation:ht-hslide linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @keyframes ht-hslide{from{transform:translateX(8%)}to{transform:translateX(-38%)}}
+  .ht .hslide-r{animation:ht-hslider linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @keyframes ht-hslider{from{transform:translateX(-30%)}to{transform:translateX(0)}}
+  .ht .fill{background:linear-gradient(90deg,currentColor 50%,color-mix(in srgb,currentColor 18%,transparent) 50%) 0 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ht-fill linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+  @keyframes ht-fill{from{background-position:100% 0}}
+  .ht .stackcard{animation:ht-stack linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+  @keyframes ht-stack{to{transform:scale(.9);filter:brightness(.55)}}
+  .ht .spinscroll{animation:ht-spinscroll linear both;animation-timeline:scroll(root)}
+  @keyframes ht-spinscroll{to{transform:rotate(540deg)}}
+  .ht .progress{animation:ht-prog linear both;animation-timeline:scroll(root);transform-origin:left}
+  @keyframes ht-prog{from{transform:scaleX(0)}}
+  .ht .growy{animation:ht-growy linear both;animation-timeline:view();animation-range:entry 10% exit 60%;transform-origin:top}
+  @keyframes ht-growy{from{transform:scaleY(0)}}
+  .ht .widen{animation:ht-widen linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  @keyframes ht-widen{from{transform:scaleX(0)}}
+}
+@media (prefers-reduced-motion:reduce){.ht *,.ht *::before{animation:none!important;transition:none!important}.ht .rise,.ht .fade,.ht .up{opacity:1;transform:none}}
+@media (max-width:900px){.ht .wrap{padding:0 20px}.ht .hide-m{display:none!important}.ht .g-m1{grid-template-columns:1fr!important}}

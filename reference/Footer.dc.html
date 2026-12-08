@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Footer — Talmira</title>
+<link rel="stylesheet" href="./ht.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ht" style="background: transparent">
+<footer class="dark" style="padding: 110px 0 40px; position: relative; overflow: hidden">
+<div class="wrap">
+<div class="g-m1" style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: end; padding-bottom: 64px; border-bottom: 1px solid #2c4a3e">
+<div class="col" style="gap: 22px">
+<p class="kicker" style="color: var(--gold)">Newsletter</p>
+<p class="d2" style="max-width: 640px">Letters from the coast, four times a year.</p>
+</div>
+<form class="row" style="gap: 12px; border-bottom: 1px solid #5d7a6c; padding-bottom: 6px" onSubmit="{{sub}}">
+<label class="grow"><span style="position: absolute; left: -9999px">Email address</span><input class="inp" type="email" placeholder="Your email address" style="color: #f1ece2; border: 0"></label>
+<button class="btn btn-w sm" type="submit">{{subLabel}}</button>
+</form>
+</div>
+<div class="g-m1" style="display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 56px">
+<div class="col" style="gap: 14px">
+<a class="logo" href="Main.dc.html" style="color: #f1ece2"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="18.5"></circle><path d="M8 26h24M11 30h18M20 26V14M20 14c-3-4-8-4-10-2 4 0 7 1 10 2zM20 14c3-4 8-4 10-2-4 0-7 1-10 2zM20 14c-1-4 1-7 4-8-1 3-2 5-4 8z"></path></svg>Talmira</a>
+<p class="t2 sm" style="max-width: 320px">22 villas in a coconut grove above Mirissa Bay, on the south coast of Sri Lanka.</p>
+</div>
+<div class="col sm" style="gap: 10px"><p class="kicker xs" style="color: var(--gold)">Visit</p><p class="t2">Talmira, Coastal Road<br>Mirissa 81740, Sri Lanka</p><a class="ul" href="#" style="align-self: flex-start">Get directions</a></div>
+<div class="col sm" style="gap: 10px"><p class="kicker xs" style="color: var(--gold)">Contact</p><a class="ul t2" href="mailto:stay@talmira.lk" style="align-self: flex-start">stay@talmira.lk</a><a class="ul t2" href="#" style="align-self: flex-start">WhatsApp concierge</a></div>
+<div class="col sm" style="gap: 10px"><p class="kicker xs" style="color: var(--gold)">Explore</p><a class="ul t2" href="Villas.dc.html" style="align-self: flex-start">Villas</a><a class="ul t2" href="Experiences.dc.html" style="align-self: flex-start">Experiences</a><a class="ul t2" href="Book.dc.html" style="align-self: flex-start">Book your stay</a></div>
+</div>
+<p class="mega" aria-hidden="true" style="margin-top: 72px; font-size: clamp(80px, 11vw, 160px); line-height: .8; color: #183a30; letter-spacing: .02em; text-align: center">TALMIRA</p>
+<div class="row sp wr xs t3" style="gap: 16px; margin-top: 28px"><span>© 2026 Talmira Resort. All rights reserved.</span><div class="row" style="gap: 22px"><a href="#" class="ul">Privacy</a><a href="#" class="ul">Terms</a><a href="#" class="ul">Accessibility</a></div><a href="#" class="row ul" style="gap: 8px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01"></path></svg>Instagram</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    return { subLabel: st.done ? 'Subscribed ✓' : 'Subscribe', sub: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ done: true }); } };
+  }
+}
+
+</script>
+</body>
+</html>

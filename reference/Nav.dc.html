@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nav — Talmira</title>
+<link rel="stylesheet" href="./ht.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ht" style="background: transparent">
+<header style="position: {{pos}}; top: 0; left: 0; right: 0; z-index: 30; color: {{fg}}; background: {{bg}}; border-bottom: 1px solid {{bd}}">
+<div class="wrap nav">
+<a class="logo" href="Main.dc.html" aria-label="Talmira home"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="18.5"></circle><path d="M8 26h24M11 30h18M20 26V14M20 14c-3-4-8-4-10-2 4 0 7 1 10 2zM20 14c3-4 8-4 10-2-4 0-7 1-10 2zM20 14c-1-4 1-7 4-8-1 3-2 5-4 8z"></path></svg>Talmira</a>
+<span class="grow"></span>
+<nav class="row hide-m" aria-label="Main" style="gap: 34px">
+<a class="nl {{c_villas}}" href="Villas.dc.html">Villas</a>
+<a class="nl {{c_exp}}" href="Experiences.dc.html">Experiences</a>
+<a class="nl" href="Main.dc.html#dine">Dining &amp; Spa</a>
+<a class="nl" href="Main.dc.html#story">Our story</a>
+</nav>
+<span class="grow"></span>
+<span class="sm hide-m" style="font-weight: 700; letter-spacing: .08em; opacity: .85">EN · USD</span>
+<a class="btn {{btnCls}} sm" href="Book.dc.html">Book your stay</a>
+</div>
+</header>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","villas","experiences","dining","book"],"default":"home"},"variant":{"editor":"enum","options":["overlay","solid"],"default":"solid"},"$preview":{"width":1440,"height":88}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active || 'home';
+    const over = (this.props.variant || 'solid') === 'overlay';
+    return {
+      pos: over ? 'absolute' : 'relative', fg: over ? '#fbf7f0' : 'var(--ink)', bg: over ? 'transparent' : 'var(--paper)', bd: over ? 'rgba(251,247,240,.18)' : 'var(--line)',
+      btnCls: over ? 'btn-w' : 'btn-d', c_villas: a === 'villas' ? 'on' : '', c_exp: a === 'experiences' ? 'on' : ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

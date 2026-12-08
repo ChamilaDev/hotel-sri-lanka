@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talmira — Home</title>
+<link rel="stylesheet" href="./ht.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ht" id="top" style="min-height: 7980px; position: relative">
+<dc-import name="Nav" active="home" variant="overlay" hint-size="100%,88px"></dc-import>
+<section aria-label="Welcome" style="position: relative; height: 900px; overflow: hidden; background: #16323f; color: #fbf7f0">
+<div class="zoomout" style="position: absolute; inset: 0">
+<img class="px px-0" src="./art/hero_sky.svg" alt="" style="position: absolute; left: 0; right: 0; top: -40px; width: 100%; height: 1080px; object-fit: cover">
+<img class="px px-1" src="./art/hero_far.svg" alt="" style="position: absolute; left: 0; right: 0; top: -40px; width: 100%; height: 1080px; object-fit: cover">
+<img class="px px-2" src="./art/hero_sea.svg" alt="" style="position: absolute; left: 0; right: 0; top: -40px; width: 100%; height: 1080px; object-fit: cover">
+<img class="px px-3" src="./art/hero_fish.svg" alt="" style="position: absolute; left: 0; right: 0; top: -40px; width: 100%; height: 1080px; object-fit: cover">
+<img class="px px-4" src="./art/hero_front.svg" alt="Sunset over Mirissa Bay with stilt fishermen in the shallows, framed by coconut palms" style="position: absolute; left: 0; right: 0; top: -40px; width: 100%; height: 1080px; object-fit: cover">
+</div>
+<div class="hero-out col" style="position: relative; z-index: 2; align-items: center; text-align: center; padding-top: 190px; gap: 26px">
+<p class="kicker fade a2" style="color: #f7d9b0">Mirissa · South coast · Sri Lanka</p>
+<h1 class="mega" style="text-shadow: 0 2px 40px rgba(10,20,20,.35)"><span class="mask"><span class="rise a2">Where the ocean</span></span><br><span class="mask"><span class="rise a4"><em>slows down</em></span></span></h1>
+<p class="up a6" style="max-width: 520px; font-size: 18px; color: #f4e7d6">Twenty-two villas in a coconut grove above Mirissa Bay. Barefoot luxury, the Sri Lankan way.</p>
+</div>
+<a href="#story" class="col fade a8" style="position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); align-items: center; gap: 10px; z-index: 2; color: #f4e7d6">
+<span class="kicker xs">Scroll</span>
+<span class="bob" style="width: 34px; height: 54px; border-radius: 20px; border: 1.5px solid rgba(244,231,214,.7); display: grid; place-items: start center; padding-top: 10px"><span style="width: 4px; height: 10px; border-radius: 2px; background: #f4e7d6"></span></span>
+</a>
+</section>
+
+<section aria-label="Check availability" style="position: relative; z-index: 5; margin-top: -64px">
+<div class="wrap">
+<form class="up a7 g-m1" onSubmit="{{check}}" style="background: var(--paper); border-radius: 28px; box-shadow: 0 40px 80px -30px rgba(15,42,34,.45); padding: 18px 18px 18px 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 8px; align-items: center">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="4">
+<button type="button" class="col" onClick="{{f.pick}}" style="background: none; border: 0; text-align: left; padding: 10px 16px; border-radius: 16px; cursor: pointer; font: inherit; color: inherit; gap: 2px; border-left: 1px solid var(--line)">
+<span class="flabel row" style="gap: 6px">{{f.label}}</span><span class="serif" style="font-size: 24px">{{f.value}}</span>
+</button>
+</sc-for>
+<button class="btn btn-s" type="submit" style="height: 64px; padding: 0 30px">{{checkLabel}}<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+<sc-if value="{{checked}}" hint-placeholder-val="{{ false }}"><p class="row sm" style="gap: 8px; justify-content: center; margin-top: 14px; color: var(--jungle-3); font-weight: 600; animation: ht-up .8s var(--ease) both"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>3 villas available for 15–18 January 2027. <a href="Book.dc.html" class="ul" style="color: var(--saffron-d)">Choose your villa</a></p></sc-if>
+</div>
+</section>
+
+<section id="story" style="padding: 150px 0 120px">
+<div class="wrap g-m1" style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 56px">
+<div class="col" style="gap: 28px">
+<p class="kicker rv" style="color: var(--saffron-d)">Our story</p>
+<div class="rv" style="position: relative; width: 150px; height: 150px">
+<svg class="spin" viewBox="0 0 200 200" width="150" height="150" aria-hidden="true"><defs><path id="ring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path></defs><text style="font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 4px; fill: #6a6f66"><textPath href="#ring">SINCE 2019 · MIRISSA · SRI LANKA · </textPath></text></svg>
+<span style="position: absolute; inset: 0; display: grid; place-items: center; color: var(--saffron)"><svg class="i s32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg></span>
+</div>
+</div>
+<div class="col" style="gap: 64px">
+<p class="d2" style="font-size: clamp(34px, 3.6vw, 54px); line-height: 1.18"><span class="fill">Twenty-two villas hidden in an old coconut grove above Mirissa Bay. Wake to monkeys on the roof, swim before breakfast, and end the day watching the stilt fishermen against a burning sky.</span></p>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--line); padding-top: 32px">
+<div class="col rv" style="gap: 4px"><span class="serif" style="font-size: 56px; line-height: 1">22</span><span class="sm t2">private villas and suites</span></div>
+<div class="col rv" style="gap: 4px"><span class="serif" style="font-size: 56px; line-height: 1">4 ha</span><span class="sm t2">of coconut grove and garden</span></div>
+<div class="col rv" style="gap: 4px"><span class="serif" style="font-size: 56px; line-height: 1">7 min</span><span class="sm t2">walk to Mirissa beach</span></div>
+<div class="col rv" style="gap: 4px"><span class="serif" style="font-size: 56px; line-height: 1">2h 40</span><span class="sm t2">by road from Colombo airport</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Ocean Pool Villa" style="padding: 0 0 140px">
+<div class="clipgrow" style="position: relative; height: 720px; overflow: hidden">
+<img class="scalein" src="./art/villa.svg" alt="Infinity pool and daybeds on the deck of an Ocean Pool Villa, looking out to sea" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: auto 0 0 0; height: 60%; background: linear-gradient(transparent, rgba(10,28,24,.55))"></div>
+<div class="wrap row sp wr" style="position: absolute; left: 0; right: 0; bottom: 56px; gap: 24px; align-items: flex-end; color: #fff">
+<div class="col" style="gap: 10px"><p class="kicker" style="color: #f7d9b0">Signature villa</p><p class="d1">Ocean Pool Villa</p></div>
+<a class="btn btn-w" href="Villa.dc.html">Step inside<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</section>
+
+<section id="villas" style="padding: 0 0 120px">
+<div class="wrap">
+<div class="row sp wr" style="gap: 24px; align-items: flex-end; margin-bottom: 56px">
+<div class="col" style="gap: 14px"><p class="kicker rv" style="color: var(--saffron-d)">Villas &amp; suites</p><h2 class="d1 rv">Three ways to stay</h2></div>
+<p class="lead rv" style="max-width: 440px">Every villa has its own garden or pool, an outdoor rain shower and a hammock with your name on it.</p>
+</div>
+<div class="col" style="gap: 28px">
+<sc-for list="{{villas}}" as="v" hint-placeholder-count="3">
+<article class="stackcard hov g-m1" style="position: sticky; top: {{v.top}}; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0; min-height: 440px; border-radius: 28px; overflow: hidden; background: {{v.bg}}; color: {{v.fg}}; box-shadow: 0 -20px 60px -30px rgba(15,42,34,.35)">
+<div class="frame" style="border-radius: 0; min-height: 440px"><img class="imgpar" src="{{v.img}}" alt="{{v.alt}}" style="position: absolute; inset: 0"></div>
+<div class="col" style="padding: 40px 44px; gap: 18px; justify-content: space-between">
+<div class="col" style="gap: 14px">
+<p class="kicker xs" style="opacity: .75">{{v.no}} · {{v.tag}}</p>
+<h3 class="d2">{{v.name}}</h3>
+<p style="opacity: .85">{{v.desc}}</p>
+<div class="row wr sm" style="gap: 10px 22px; margin-top: 6px; font-weight: 600"><span class="row" style="gap: 8px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h6v12M9 3v6h12"></path></svg>{{v.size}}</span><span class="row" style="gap: 8px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>{{v.guests}}</span><span class="row" style="gap: 8px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"></path></svg>{{v.pool}}</span></div>
+</div>
+<div class="row sp wr" style="gap: 14px; padding-top: 22px; border-top: 1px solid {{v.line}}">
+<div class="col"><span class="xs" style="opacity: .7">From, per night</span><span class="serif" style="font-size: 36px; line-height: 1.1">{{v.price}}</span></div>
+<a class="btn {{v.btn}} sm" href="Villa.dc.html">View villa<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Places nearby" style="padding: 40px 0 80px; overflow: hidden">
+<div class="mq serif" style="font-size: 96px; line-height: 1.1; color: var(--ink)"><sc-for list="{{places}}" as="p" hint-placeholder-count="12"><span class="row" style="gap: 56px; white-space: nowrap">{{p}}<span style="color: var(--saffron)"><svg class="i s32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg></span></span></sc-for></div>
+
+</section>
+
+<section class="dark" aria-label="Experiences" style="padding: 110px 0 120px; overflow: hidden; border-radius: 40px 40px 0 0">
+<div class="wrap row sp wr" style="gap: 24px; align-items: flex-end; margin-bottom: 64px">
+<div class="col" style="gap: 14px"><p class="kicker rv" style="color: var(--gold)">Beyond the villa</p><h2 class="d1 rv" style="max-width: 760px">The whole island, <em>one day at a time</em></h2></div>
+<a class="btn btn-o rv" href="Experiences.dc.html" style="color: #f1ece2">All experiences<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="hslide row" style="gap: 28px; padding-left: max(40px, calc((100% - 1240px) / 2)); width: max-content">
+<sc-for list="{{exps}}" as="x" hint-placeholder-count="5">
+<a href="Experiences.dc.html" class="hov col" style="width: 440px; gap: 18px">
+<div class="frame" style="height: 500px; border-radius: 24px"><img src="{{x.img}}" alt="{{x.alt}}" style="position: absolute; inset: 0"><span class="cap" style="top: 20px; bottom: auto; background: rgba(15,42,34,.55); padding: 6px 12px; border-radius: 999px; text-shadow: none">{{x.time}}</span></div>
+<div class="row sp" style="gap: 16px; align-items: flex-start"><div class="col" style="gap: 4px"><h3 class="d3">{{x.name}}</h3><p class="sm t2">{{x.meta}}</p></div><span style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #456b5c; display: grid; place-items: center; flex: none"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="dine" class="dark" style="padding: 0 0 140px">
+<div class="wrap g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<article class="col rv" style="gap: 26px">
+<div class="frame" style="height: 560px; border-radius: 28px"><img class="imgpar" src="./art/dining.svg" alt="A long table set on the sand under string lights, beside the moonlit sea" style="position: absolute; inset: 0"></div>
+<p class="kicker" style="color: var(--gold)">Dining · Kadé</p>
+<h3 class="d2">Dinner on the sand, when the fishermen come home</h3>
+<p class="t2">Crab curry, jackfruit, tuna caught that morning in Mirissa harbour, and hoppers made to order. Our chef cooks over coconut husk fire on the beach every Friday.</p>
+<a href="#" class="row ul" style="gap: 8px; align-self: flex-start; font-weight: 700; color: var(--gold)">See the menus<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</article>
+<article class="col rv" style="gap: 26px; margin-top: 80px">
+<div class="frame" style="height: 560px; border-radius: 28px"><img class="imgpar" src="./art/spa.svg" alt="Frangipani flowers floating on a still pool beside river stones" style="position: absolute; inset: 0"></div>
+<p class="kicker" style="color: var(--gold)">Spa · Ayurveda</p>
+<h3 class="d2">An Ayurveda spa in the old cinnamon garden</h3>
+<p class="t2">Treatments by our resident Ayurveda doctor, with oils pressed in Galle. Start with a consultation, end with a herbal steam and king coconut water.</p>
+<a href="#" class="row ul" style="gap: 8px; align-self: flex-start; font-weight: 700; color: var(--gold)">Explore the spa<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</article>
+</div>
+</section>
+
+<section aria-label="Guest reviews" style="padding: 110px 0">
+<div class="wrap col" style="align-items: center; text-align: center; gap: 30px; max-width: 1040px">
+<span class="row rv" style="gap: 4px; color: var(--gold)"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></span>
+<blockquote class="d2 rv" style="font-size: clamp(32px, 3.4vw, 50px); line-height: 1.2"><span class="fill">“We came for three nights and stayed for nine. The staff remembered how we took our tea by the second morning, and the sunsets from the treehouse ruined every other view for us.”</span></blockquote>
+<p class="rv sm t2"><b style="color: var(--ink)">Hannah &amp; Tom</b> · Stayed in the Jungle Treehouse, March 2026</p>
+<div class="row wr rv" style="gap: 12px; justify-content: center; margin-top: 8px"><sc-for list="{{scores}}" as="s" hint-placeholder-count="3"><span class="row sm" style="gap: 10px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px"><b class="serif" style="font-size: 22px">{{s.score}}</b><span class="t2">{{s.label}}</span></span></sc-for></div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const g = st.guests ?? 2;
+    const vi = st.vi ?? 0;
+    const villasOpt = ['Any villa', 'Ocean Pool Villa', 'Jungle Treehouse', 'Garden Pavilion'];
+    const fields = [
+      { label: 'Check-in', value: 'Fri, 15 Jan', pick: () => {} },
+      { label: 'Check-out', value: 'Mon, 18 Jan', pick: () => {} },
+      { label: 'Guests', value: g + (g === 1 ? ' adult' : ' adults'), pick: () => this.setState({ guests: g >= 4 ? 1 : g + 1 }) },
+      { label: 'Villa', value: villasOpt[vi], pick: () => this.setState({ vi: (vi + 1) % villasOpt.length }) }
+    ];
+    const villas = [
+      { no: '01', tag: 'Most loved', name: 'Ocean Pool Villa', desc: 'A pavilion on the cliff edge with an infinity pool that seems to pour straight into the bay. Sunset from bed.', size: '120 m²', guests: 'Up to 3 guests', pool: 'Private infinity pool', price: '$480', img: './art/villa.svg', alt: 'Ocean Pool Villa terrace', bg: 'var(--sand)', fg: 'var(--ink)', line: 'var(--line-2)', btn: 'btn-d', top: '110px' },
+      { no: '02', tag: 'In the canopy', name: 'Jungle Treehouse', desc: 'Raised on stilts among the palms, with a wraparound veranda, an outdoor bath and fireflies after dark.', size: '85 m²', guests: 'Up to 2 guests', pool: 'Plunge pool', price: '$320', img: './art/jungle.svg', alt: 'Jungle Treehouse lit up at dusk', bg: 'var(--jungle-2)', fg: '#f1ece2', line: '#3d5e50', btn: 'btn-w', top: '134px' },
+      { no: '03', tag: 'Garden living', name: 'Garden Pavilion', desc: 'A quiet garden room with a lily pond, frangipani trees and a daybed for long afternoons with a book.', size: '64 m²', guests: 'Up to 2 guests', pool: 'Lily pond garden', price: '$240', img: './art/spa.svg', alt: 'Frangipani flowers on the pavilion lily pond', bg: '#ead8c0', fg: 'var(--ink)', line: 'var(--line-2)', btn: 'btn-d', top: '158px' }
+    ];
+    const pl = ['Mirissa', 'Weligama', 'Galle Fort', 'Ella', 'Sigiriya', 'Udawalawe'];
+    const exps = [
+      { name: 'Blue whales at dawn', meta: 'Half day · From Mirissa harbour', time: 'Nov – Apr', img: './art/whale.svg', alt: 'A blue whale tail rising from the sea near a boat' },
+      { name: 'Tea country & Nine Arches', meta: 'Overnight · Ella by train', time: 'All year', img: './art/tea.svg', alt: 'Blue train crossing the Nine Arches Bridge between tea hills' },
+      { name: 'Sigiriya at first light', meta: 'Full day · Climb the Lion Rock', time: 'All year', img: './art/sigiriya.svg', alt: 'Sigiriya rock rising above the jungle at dawn' },
+      { name: 'Udawalawe safari', meta: 'Full day · Wild elephants', time: 'All year', img: './art/elephants.svg', alt: 'Elephants crossing the grassland at sunset' },
+      { name: 'Stilt fishing at sunset', meta: '2 hours · Koggala beach', time: 'Daily', img: './art/stilt.svg', alt: 'Stilt fishermen on their poles at sunset' }
+    ];
+    return {
+      fields, villas, exps, places: pl.concat(pl),
+      checked: !!st.checked, checkLabel: st.checked ? 'Updated' : 'Check availability',
+      check: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ checked: true }); },
+      scores: [{ score: '4.9', label: 'Guest rating, 1,284 stays' }, { score: '96%', label: 'would come back' }, { score: '44', label: 'guests at most, never crowded' }]
+    };
+  }
+}
+
+</script>
+</body>
+</html>
