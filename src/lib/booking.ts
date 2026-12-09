@@ -62,8 +62,16 @@ export function parseStay(params: URLSearchParams, base: Stay = DEFAULT_STAY): S
   };
 }
 
-/** Write a stay to URL search params (children and add-ons only when set). */
-export function stayToParams(stay: Stay): URLSearchParams {
+/** Booking flow step, kept in the URL as ?step= (1 is the default and is left out) */
+export type Step = 1 | 2 | 3 | "confirmed";
+
+export function parseStep(params: URLSearchParams): Step {
+  const s = params.get("step");
+  return s === "2" ? 2 : s === "3" ? 3 : s === "confirmed" ? "confirmed" : 1;
+}
+
+/** Write a stay (and optionally the step) to URL search params (children, add-ons and step only when set). */
+export function stayToParams(stay: Stay, step: Step = 1): URLSearchParams {
   const p = new URLSearchParams();
   p.set("villa", stay.villa ?? "any");
   p.set("from", isoDate(stay.from));
@@ -71,10 +79,12 @@ export function stayToParams(stay: Stay): URLSearchParams {
   p.set("adults", String(stay.adults));
   if (stay.children) p.set("children", String(stay.children));
   if (stay.addons.length) p.set("addons", stay.addons.join(","));
+  if (step !== 1) p.set("step", String(step));
   return p;
 }
 
-export const bookHref = (stay: Stay) => `/book?${stayToParams(stay).toString()}`;
+/** /book with the stay in the query, opening at `step` */
+export const bookHref = (stay: Stay, step: Step = 1) => `/book?${stayToParams(stay, step).toString()}`;
 
 /** /book for an experience: any villa, the default dates and, when the experience is a booking add-on, that add-on pre-selected */
 export const addToStayHref = (x: Experience) => bookHref({ ...DEFAULT_STAY, villa: null, addons: x.addon ? [x.addon] : [] });
@@ -136,4 +146,24 @@ export function defaultStayFor(slug: string): Stay {
     if (isVillaFree(slug, from, to) && isCalendarFree(from, to)) return { ...DEFAULT_STAY, villa: slug, from, to, adults };
   }
   return { ...DEFAULT_STAY, villa: slug, adults };
+}
+
+/** Most guests (adults + children) the stay can have: the chosen villa's limit, or the largest villa's. */
+export function guestLimit(slug: string | null): number {
+  const villa = villas.find((v) => v.slug === slug);
+  return villa ? villa.guests : Math.max(...villas.map((v) => v.guests));
+}
+
+/** Why a villa can't take this stay: too many guests, or taken on some of the nights. Null when it can. */
+export function villaIssue(slug: string, stay: Stay): "guests" | "taken" | null {
+  const villa = villas.find((v) => v.slug === slug);
+  if (!villa) return "taken";
+  if (stay.adults + stay.children > villa.guests) return "guests";
+  return isVillaFree(slug, stay.from, stay.to) ? null : "taken";
+}
+
+/** "15–18 Jan 2027", or "30 Jan – 2 Feb 2027" across months */
+export function shortRange(from: Date, to: Date): string {
+  if (from.getMonth() === to.getMonth() && from.getFullYear() === to.getFullYear()) return `${format(from, "d")}–${format(to, "d MMM yyyy")}`;
+  return `${format(from, "d MMM")} – ${format(to, "d MMM yyyy")}`;
 }

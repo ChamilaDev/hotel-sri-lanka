@@ -107,7 +107,7 @@ export function BookingCard({ villa }: { villa: Villa }) {
       </p>
 
       {free ? (
-        <Button href={bookHref(stay)} className="mt-[18px] h-14! w-full" arrow>
+        <Button href={bookHref(stay, 3)} className="mt-[18px] h-14! w-full" arrow>
           {copy.reserve}
         </Button>
       ) : (

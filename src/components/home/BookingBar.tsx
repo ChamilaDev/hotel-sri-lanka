@@ -290,7 +290,7 @@ function Result({ stay }: { stay: Stay }) {
         <>
           <Check size={16} strokeWidth={1.6} aria-hidden />
           {stay.villa ? copy.villaFree(villaName(stay.villa), dates) : copy.available(free.length, dates)}
-          <Link to={bookHref(stay)} className="link-line text-saffron-d">
+          <Link to={bookHref(stay, 2)} className="link-line text-saffron-d">
             {copy.chooseVilla}
           </Link>
         </>
