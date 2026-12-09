@@ -201,16 +201,20 @@ export const amenities: { icon: IconName; title: string; text: string }[] = [
 export type Experience = {
   slug: string; name: string; category: "Ocean" | "Wildlife" | "Culture" | "Wellness";
   description: string; duration: string; season: string; price: string; image: Img; featured?: boolean;
+  /** Shorter text for the grid card, when the description is long */
+  short?: string;
+  /** Booking add-on id (see `addons`), when this experience can be added to a stay */
+  addon?: "whale" | "dinner" | "tea";
 };
 export const experiences: Experience[] = [
-  { slug: "blue-whales", name: "Blue whales at dawn", category: "Ocean", description: "Mirissa is one of the best places on earth to see blue whales. Small boat, marine biologist on board.", duration: "5 hours", season: "Nov – Apr", price: "from $90", image: img("whale-mirissa", "whale", "A whale tail rising from the deep blue sea") },
+  { slug: "blue-whales", name: "Blue whales at dawn", category: "Ocean", description: "Mirissa is one of the best places on earth to see blue whales. Small boat, marine biologist on board.", duration: "5 hours", season: "Nov – Apr", price: "from $90", addon: "whale", image: img("whale-mirissa", "whale", "A whale tail rising from the deep blue sea") },
   { slug: "stilt-fishing", name: "Stilt fishing at sunset", category: "Culture", description: "Meet the stilt fishermen of Koggala, try the pole yourself and stay for the sunset.", duration: "2 hours", season: "All year", price: "from $45", image: img("sunset-stilt-fishermen", "stilt", "Stilt fishermen on their poles in the surf") },
   { slug: "sigiriya", name: "Sigiriya at first light", category: "Culture", description: "Climb the 5th-century Lion Rock before the crowds, with a historian as your guide.", duration: "Full day", season: "All year", price: "from $260", image: img("sigiriya-dawn", "sigiriya", "Sigiriya rock rising above the jungle") },
   { slug: "udawalawe", name: "Udawalawe safari", category: "Wildlife", description: "Herds of wild elephants on the grasslands, in an open jeep with a naturalist.", duration: "Full day", season: "All year", price: "from $180", image: img("elephants-udawalawe", "elephants", "Wild elephants on the grassland at sunset") },
   { slug: "ayurveda", name: "Ayurveda retreat", category: "Wellness", description: "Three to seven days of treatments, yoga and food planned by our resident doctor.", duration: "3–7 days", season: "All year", price: "from $120 / day", image: img("spa-frangipani", "spa", "A frangipani flower floating on still green water") },
   { slug: "cooking", name: "Cooking on the beach", category: "Culture", description: "Shop at Weligama market with our chef, then cook curries over a coconut-husk fire.", duration: "4 hours", season: "All year", price: "from $75", image: img("dining-beach-night", "dining", "A candlelit table by the sea at dusk") },
   { slug: "fireflies", name: "Firefly night walk", category: "Wildlife", description: "Our gardener leads you through the grove after dark: fireflies, frogs and loris.", duration: "90 minutes", season: "All year", price: "Complimentary", image: img("treehouse-dusk", "jungle", "A wooden house glowing among the trees at night") },
-  { slug: "tea-country", name: "Tea country & Nine Arches", category: "Culture", description: "Take the blue train through the hill country to Ella, walk the tea estates with a fourth-generation planter, and watch the 9:30 cross the Nine Arches Bridge.", duration: "2 days", season: "All year", price: "from $340", image: img("nine-arches-ella", "tea", "A blue train crossing the Nine Arches Bridge between tea hills near Ella"), featured: true },
+  { slug: "tea-country", name: "Tea country & Nine Arches", category: "Culture", description: "Take the blue train through the hill country to Ella, walk the tea estates with a fourth-generation planter, and watch the 9:30 cross the Nine Arches Bridge.", duration: "2 days", season: "All year", price: "from $340", addon: "tea", short: "The blue train to Ella, a tea estate walk and the famous bridge.", image: img("nine-arches-ella", "tea", "A blue train crossing the Nine Arches Bridge between tea hills near Ella"), featured: true },
 ];
 
 export const distances = [
@@ -304,6 +308,40 @@ export const home = {
     ],
   },
   review: { label: "Guest reviews", stars: "Rated 5 out of 5" },
+};
+
+/** Experiences page */
+export const experiencesPage = {
+  seo: {
+    title: "Experiences — Talmira, Mirissa",
+    description: "Blue whales at dawn, tea country by train, Sigiriya at first light and wild elephants: days out from the grove, planned by our concierge.",
+  },
+  kicker: "Experiences · Planned by our concierge",
+  title: ["Go further,", "come home to the grove"],
+  intro: "Whales at dawn, tea country by train, a rock fortress at first light. We arrange the drivers, guides and picnics, then have dinner waiting when you get back.",
+  filterLabel: "Filter experiences",
+  categories: ["All", "Ocean", "Wildlife", "Culture", "Wellness"] as const,
+  heading: (cat: string) => (cat === "All" ? "All experiences" : `${cat} experiences`),
+  count: (n: number) => `${n} ${n === 1 ? "experience" : "experiences"}`,
+  add: "Add to my stay",
+  addOf: (name: string) => `Add ${name} to my stay`,
+  featured: {
+    slug: "tea-country",
+    label: "Featured experience",
+    kicker: "Featured · Overnight",
+    title: "Tea country & the Nine Arches",
+    text: "Take the blue train through the hill country to Ella, walk the tea estates with a fourth-generation planter, and watch the 9:30 cross the Nine Arches Bridge. Back by the next evening.",
+    facts: ["2 days, 1 night", "First-class train seats", "Private guide"],
+    price: "from $340",
+    per: "per person",
+  },
+  around: {
+    kicker: "Getting around",
+    title: ["How far from", "Talmira"],
+    text: "Every trip includes a private air-conditioned car and a driver who knows where the good roti stops are.",
+    seasons: { kicker: "When to come", label: "Season by month", dry: "Dry season & whales", green: "Green season, quieter beaches" },
+    distancesLabel: "Travel times from Talmira",
+  },
 };
 
 /** Villas page */

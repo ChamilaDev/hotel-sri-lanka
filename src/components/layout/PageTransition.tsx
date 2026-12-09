@@ -24,7 +24,9 @@ export function PageTransition({ padTop }: { padTop: boolean }) {
   const outlet = useOutlet();
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    // No initial={false} here: motion passes it down to every motion component on the page, which would
+    // skip the first load's headline rise, reveals and bars. The panels handle first load themselves.
+    <AnimatePresence mode="wait">
       <Page key={location.pathname} padTop={padTop}>
         {outlet}
       </Page>

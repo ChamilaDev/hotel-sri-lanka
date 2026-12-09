@@ -1,7 +1,7 @@
 // Booking state lives in the URL (?villa=&from=&to=&adults=&children=&addons=) so refresh never loses it.
 // Prices and totals always come from quote() in content/site.ts.
 import { addDays, differenceInCalendarDays, eachDayOfInterval, format, isValid, parseISO } from "date-fns";
-import { addons, bookedDaysJan2027, takenNights, villas, type Villa } from "@/content/site";
+import { addons, bookedDaysJan2027, takenNights, villas, type Experience, type Villa } from "@/content/site";
 
 export type Stay = {
   /** Villa slug, or null for "any villa" */
@@ -75,6 +75,9 @@ export function stayToParams(stay: Stay): URLSearchParams {
 }
 
 export const bookHref = (stay: Stay) => `/book?${stayToParams(stay).toString()}`;
+
+/** /book for an experience: any villa, the default dates and, when the experience is a booking add-on, that add-on pre-selected */
+export const addToStayHref = (x: Experience) => bookHref({ ...DEFAULT_STAY, villa: null, addons: x.addon ? [x.addon] : [] });
 
 export const nightsOf = (stay: Pick<Stay, "from" | "to">) => differenceInCalendarDays(stay.to, stay.from);
 

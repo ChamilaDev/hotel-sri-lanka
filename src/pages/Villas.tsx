@@ -59,7 +59,7 @@ export default function Villas() {
 
       <section className="pb-24 md:pb-[100px]">
         <div className="wrap flex flex-col gap-20 lg:gap-[110px]">
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="popLayout">
             {list.map((v, i) => (
               <VillaRow key={v.slug} villa={v} index={i} />
             ))}

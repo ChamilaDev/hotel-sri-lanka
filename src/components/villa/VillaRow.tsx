@@ -35,8 +35,10 @@ export const VillaRow = forwardRef<HTMLElement, Props>(function VillaRow({ villa
       ref={ref}
       layout
       aria-labelledby={`villa-${villa.slug}`}
+      // Appears when scrolled into view on first load, and straight away when a filter brings it back
       initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.35, ease } }}
       transition={{ duration: 0.9, ease, layout: { duration: 0.8, ease } }}
       className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
